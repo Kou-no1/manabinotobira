@@ -21,6 +21,7 @@
   --news:     #4FC3F7;
   --zuko:     #FFB86B;
   --sougou:   #7EE8C8;
+  --taiiku:   #FF7A59;
   --radius-card: 20px;
   --radius-pill: 999px;
 }
@@ -243,6 +244,7 @@ a { color: inherit; text-decoration: none; }
 .sec-news    { --planet-color: var(--news); }
 .sec-zuko    { --planet-color: var(--zuko); }
 .sec-sougou  { --planet-color: var(--sougou); }
+.sec-taiiku  { --planet-color: var(--taiiku); }
 
 .orbit-divider {
   position: relative; z-index: 1;
@@ -384,6 +386,7 @@ footer span { color: rgba(232,244,255,0.5); }
     <a class="nav-pill" href="#math">⭐ 算数</a>
     <a class="nav-pill" href="#social">🗾 社会</a>
     <a class="nav-pill" href="#zuko">🎨 図工</a>
+    <a class="nav-pill" href="#taiiku">🏃 体育</a>
     <a class="nav-pill" href="#sougou">🧭 総合</a>
     <a class="nav-pill" href="#prog">💻 プログラミング</a>
     <a class="nav-pill" href="#typing">⌨️ タイピング</a>
@@ -394,6 +397,39 @@ footer span { color: rgba(232,244,255,0.5); }
 
 <!-- NEW コーナー -->
 <div class="new-banner-wrap" style="display:flex; flex-direction:column; gap:0.8rem;">
+  <div class="new-banner">
+    <a class="new-main" href="https://manabitane.jp/blockseed/" target="_blank" rel="noopener">
+      <span class="new-badge">✨ NEW</span>
+      <span class="new-emoji">🧩</span>
+      <div class="new-text">
+        <div class="new-title">ブロックのたね が新登場！</div>
+        <div class="new-desc"><span class="ph">ブロックをつないで、</span><span class="ph">キャラクターを動かそう！</span><span class="ph">お題をクリアしながら、</span><span class="ph">プログラミングの力が</span><span class="ph">少しずつ育つよ。</span></div>
+      </div>
+      <span class="new-arrow">›</span>
+    </a>
+  </div>
+  <div class="new-banner">
+    <a class="new-main" href="https://manabitane.jp/kansatsu-garden/" target="_blank" rel="noopener">
+      <span class="new-badge">✨ NEW</span>
+      <span class="new-emoji">🌱</span>
+      <div class="new-text">
+        <div class="new-title">かんさつガーデン が新登場！</div>
+        <div class="new-desc"><span class="ph">自分の庭で</span><span class="ph">植物を育てよう！</span><span class="ph">草たけや葉、写真を</span><span class="ph">かんさつノートに記録して、</span><span class="ph">植物の成長を見つけよう。</span></div>
+      </div>
+      <span class="new-arrow">›</span>
+    </a>
+  </div>
+  <div class="new-banner">
+    <a class="new-main" href="https://manabitane.jp/nawatobi-counter/" target="_blank" rel="noopener">
+      <span class="new-badge">✨ NEW</span>
+      <span class="new-emoji">🪢</span>
+      <div class="new-text">
+        <div class="new-title">なわとびカウンター が新登場！</div>
+        <div class="new-desc"><span class="ph">5分間で、</span><span class="ph">前とびの数を数えよう！</span><span class="ph">とぶ人と数える人に分かれて、</span><span class="ph">記録にチャレンジ！</span></div>
+      </div>
+      <span class="new-arrow">›</span>
+    </a>
+  </div>
   <div class="new-banner">
     <a class="new-main" href="https://manabitane.jp/kamakura-shugaku/" target="_blank" rel="noopener">
       <span class="new-badge">✨ NEW</span>
@@ -434,6 +470,13 @@ footer span { color: rgba(232,244,255,0.5); }
     </div>
   </div>
   <div class="cards">
+
+    <a class="card" href="https://manabitane.jp/kansatsu-garden/" target="_blank" rel="noopener">
+      <span class="card-emoji">🌱</span>
+      <div class="card-name">かんさつガーデン</div>
+      <div class="card-desc">植物を育てて、草たけや葉、写真をかんさつノートに記録しよう！植物ずかんや世界の植物地図も。</div>
+      <span class="card-cta">▶ 開く</span>
+    </a>
 
     <a class="card" href="https://manabitane.jp/detective-science/" target="_blank" rel="noopener">
       <span class="card-emoji">🕵️</span>
@@ -592,6 +635,29 @@ footer span { color: rgba(232,244,255,0.5); }
 </section>
 
 
+<!-- 🏃 体育 -->
+<div class="orbit-divider"></div>
+<section class="planet-section sec-taiiku" id="taiiku">
+  <div class="section-header">
+    <div class="section-orb">🏃</div>
+    <div class="section-title-wrap">
+      <div class="section-eyebrow">PHYSICAL EDUCATION</div>
+      <div class="section-title">体育</div>
+    </div>
+  </div>
+  <div class="cards">
+
+    <a class="card" href="https://manabitane.jp/nawatobi-counter/" target="_blank" rel="noopener">
+      <span class="card-emoji">🪢</span>
+      <div class="card-name">なわとびカウンター</div>
+      <div class="card-desc">5分間の前とびを数えよう！10回ずつボタンで数えて、記録も残せるよ。</div>
+      <span class="card-cta">▶ 開く</span>
+    </a>
+
+  </div>
+</section>
+
+
 <!-- 🧭 総合的な学習の時間 -->
 <div class="orbit-divider"></div>
 <section class="planet-section sec-sougou" id="sougou">
@@ -626,6 +692,13 @@ footer span { color: rgba(232,244,255,0.5); }
     </div>
   </div>
   <div class="cards">
+
+    <a class="card" href="https://manabitane.jp/blockseed/" target="_blank" rel="noopener">
+      <span class="card-emoji">🧩</span>
+      <div class="card-name">ブロックのたね</div>
+      <div class="card-desc">ブロックをつないでキャラクターを動かそう！お題をクリアしながら、ネットにつながらなくても学べるよ。</div>
+      <span class="card-cta">▶ 開く</span>
+    </a>
 
     <a class="card" href="https://scratch.mit.edu/" target="_blank" rel="noopener">
       <span class="card-emoji">🐱</span>
