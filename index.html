@@ -351,6 +351,7 @@ footer span { color: rgba(232,244,255,0.5); }
 .ph { display: inline-block; }
 .new-desc, .card-desc, .more-body { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
 .more-body { line-height: 2; }
+.card-wip { opacity: 0.45; cursor: not-allowed; pointer-events: none; filter: grayscale(0.4); }
 </style>
 </head>
 <body>
@@ -617,12 +618,12 @@ footer span { color: rgba(232,244,255,0.5); }
       <span class="card-cta">▶ 開く</span>
     </a>
 
-    <a class="card" href="https://manabitane.jp/sainokuni-karuta/" target="_blank" rel="noopener">
+    <div class="card card-wip" aria-disabled="true">
       <span class="card-emoji">🎴</span>
       <div class="card-name">彩の国郷土かるた 読み上げ</div>
       <div class="card-desc">彩の国郷土かるたを読み上げてくれるよ！みんなでかるた大会をしよう。</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
+      <span class="card-cta">🚧 じゅんび中</span>
+    </div>
 
     <a class="card" href="https://manabitane.jp/sekaiisan/" target="_blank" rel="noopener">
       <span class="card-emoji">🌏</span>
