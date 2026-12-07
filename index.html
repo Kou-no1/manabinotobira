@@ -8,6 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0A1628">
+<script defer src="https://manabitane.jp/portal/dewdrop-turn.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Fredoka+One&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -82,7 +83,7 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-photo {
   position: absolute; inset: 0 0 0 auto; z-index: -2;
-  width: 82%; transform-origin: 72% 84%; pointer-events: none;
+  width: 82%; pointer-events: none;
 }
 .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 31%; }
 .hero-banner::after {
@@ -97,22 +98,6 @@ a { color: inherit; text-decoration: none; }
 .hero-sub { margin-top: .6rem; font-size: clamp(.82rem, 2.3vw, 1.12rem); line-height: 1.55; }
 @media (forced-colors: active) {
   .hero-photo, .hero-banner::after { display: none; }
-}
-@media screen and (prefers-reduced-motion: no-preference) {
-  .hero-photo.in-focus { animation: leaf-settle 1.35s ease-out; }
-  .hero-photo.in-focus::after {
-    content: ""; position: absolute; inset: 0;
-    background: url("https://manabitane.jp/portal/assets/dewdrop-earth.webp") 50% 31% / cover;
-    filter: blur(5px) brightness(1.18);
-    mask-image: radial-gradient(ellipse 21% 64% at 73% 38%, black 38%, transparent 100%);
-    animation: dewdrop-focus 1.05s ease-in-out both;
-  }
-  @keyframes dewdrop-focus { 0%, 14% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes leaf-settle {
-    0%, 48% { transform: scale(1.035) rotate(-.65deg); }
-    76% { transform: scale(1.012) rotate(.45deg); }
-    100% { transform: none; }
-  }
 }
 .nav-pills {
   display: flex; flex-wrap: wrap; gap: 0.6rem;
@@ -390,9 +375,9 @@ footer span { color: rgba(232,244,255,0.5); }
 <!-- ヒーロー -->
 <section id="hero">
   <div class="hero-banner">
-    <div class="hero-photo" aria-hidden="true">
+    <picture class="hero-photo" aria-hidden="true" data-turn-src="https://manabitane.jp/portal/assets/dewdrop-earth-turn.webp">
       <img src="https://manabitane.jp/portal/assets/dewdrop-earth.webp" width="680" height="398" alt="">
-    </div>
+    </picture>
     <div class="hero-copy">
       <h1 class="hero-title">まなびのとびら</h1>
       <p class="hero-sub"><span class="ph">べんきょうを</span>　<span class="ph">もっと</span>　<span class="ph">たのしく！</span></p>
@@ -889,19 +874,6 @@ footer span { color: rgba(232,244,255,0.5); }
 
 
 <script>
-/* 公式トップと同じ写真を、読み込み後に一度だけフォーカス。 */
-const heroImage = document.querySelector('.hero-photo img');
-if (heroImage.decode && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  heroImage.decode().then(() => {
-    const photo = heroImage.parentElement;
-    if (photo.getBoundingClientRect().bottom <= 0) return;
-    photo.classList.add('in-focus');
-    photo.addEventListener('animationend', event => {
-      if (event.animationName === 'leaf-settle') photo.classList.remove('in-focus');
-    });
-  }).catch(() => {});
-}
-
 /* 星生成 */
 (function(){
   const sf = document.getElementById('starfield');
