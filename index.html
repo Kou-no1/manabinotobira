@@ -26,6 +26,9 @@
   --zuko:     #FFB86B;
   --sougou:   #7EE8C8;
   --taiiku:   #FF7A59;
+  --hero-ink: #0a1822;
+  --hero-text: #fff8e9;
+  --hero-pad: clamp(0.85rem, 3.5vw, 2.5rem);
   --radius-card: 20px;
   --radius-pill: 999px;
 }
@@ -68,25 +71,49 @@ a { color: inherit; text-decoration: none; }
 /* ヒーロー */
 #hero {
   position: relative; z-index: 1;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center;
-  padding: 4rem 1rem 3rem;
-  text-align: center; min-height: 52vh;
+  max-width: 1000px; margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2.5rem) 1.2rem 2rem;
 }
-.hero-planet {
-  width: 110px; height: 110px; margin-bottom: 1.6rem;
-  animation: spin 18s linear infinite;
-  filter: drop-shadow(0 0 24px rgba(0,229,255,0.5));
+.hero-banner {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; align-items: center;
+  min-height: clamp(8rem, 25vw, 16rem); padding: var(--hero-pad);
+  background: var(--hero-ink); color: var(--hero-text);
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+.hero-photo {
+  position: absolute; inset: 0 0 0 auto; z-index: -2;
+  width: 82%; transform-origin: 72% 84%; pointer-events: none;
+}
+.hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.hero-banner::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, var(--hero-ink) 12%, rgb(10 24 34 / 99%) 20%, rgb(10 24 34 / 84%) 43%, rgb(10 24 34 / 72%) 60%, rgb(10 24 34 / 46%) 69%, transparent 81%);
+}
+.hero-copy { max-width: 70%; }
 .hero-title {
-  font-family: 'Fredoka One', cursive;
-  font-size: clamp(2.4rem, 7vw, 4rem);
-  background: linear-gradient(135deg, #00E5FF 0%, #C77DFF 50%, #FFD700 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text; letter-spacing: 0.06em; line-height: 1.1;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-size: clamp(1.4rem, 5.75vw, 3.7rem); letter-spacing: 0.025em; line-height: 1.18;
 }
-.hero-sub { margin-top: 0.9rem; font-size: 1.05rem; color: var(--dim); letter-spacing: 0.12em; }
+.hero-sub { margin-top: .6rem; font-size: clamp(.82rem, 2.3vw, 1.12rem); line-height: 1.55; }
+@media (forced-colors: active) {
+  .hero-photo, .hero-banner::after { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero-photo.in-focus { animation: leaf-settle 1.35s ease-out; }
+  .hero-photo.in-focus::after {
+    content: ""; position: absolute; inset: 0;
+    background: url("https://manabitane.jp/portal/assets/dewdrop-earth.webp") 50% 42% / cover;
+    filter: blur(5px) brightness(1.18);
+    mask-image: radial-gradient(ellipse 21% 64% at 73% 38%, black 38%, transparent 100%);
+    animation: dewdrop-focus 1.05s ease-in-out both;
+  }
+  @keyframes dewdrop-focus { 0%, 14% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes leaf-settle {
+    0%, 48% { transform: scale(1.035) rotate(-.65deg); }
+    76% { transform: scale(1.012) rotate(.45deg); }
+    100% { transform: none; }
+  }
+}
 .nav-pills {
   display: flex; flex-wrap: wrap; gap: 0.6rem;
   justify-content: center; margin-top: 2rem;
@@ -271,13 +298,9 @@ footer span { color: rgba(232,244,255,0.5); }
   .card  { padding: 1.1rem 1rem; }
   .card-name { font-size: 0.95rem; }
   .card-desc { display: none; }
-  .hero-planet { width: 80px; height: 80px; }
 }
 @media (max-width: 380px) { .cards { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) {
-  .hero-planet, .star { animation: none; }
-  .planet-section { opacity: 1; transform: none; transition: none; }
-}
+
 
 /* NEWコーナー */
 .new-banner-wrap {
@@ -352,6 +375,12 @@ footer span { color: rgba(232,244,255,0.5); }
 .new-desc, .card-desc, .more-body { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
 .more-body { line-height: 2; }
 .card-wip { opacity: 0.45; cursor: not-allowed; pointer-events: none; filter: grayscale(0.4); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .shooting-star { display: none; }
+  .star, .new-banner, .new-badge { animation: none; }
+  .planet-section { opacity: 1; transform: none; transition: none; }
+}
 </style>
 </head>
 <body>
@@ -360,31 +389,15 @@ footer span { color: rgba(232,244,255,0.5); }
 
 <!-- ヒーロー -->
 <section id="hero">
-  <svg class="hero-planet" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="pg" cx="38%" cy="35%">
-        <stop offset="0%"   stop-color="#4FC3F7"/>
-        <stop offset="40%"  stop-color="#1565C0"/>
-        <stop offset="100%" stop-color="#0A1628"/>
-      </radialGradient>
-      <radialGradient id="pg2" cx="50%" cy="50%">
-        <stop offset="0%" stop-color="rgba(255,255,255,0.15)"/>
-        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
-      </radialGradient>
-      <clipPath id="pc"><circle cx="55" cy="55" r="40"/></clipPath>
-    </defs>
-    <circle cx="55" cy="55" r="40" fill="url(#pg)"/>
-    <ellipse cx="42" cy="48" rx="13" ry="8" fill="#2E7D32" opacity="0.7" clip-path="url(#pc)"/>
-    <ellipse cx="66" cy="60" rx="9"  ry="6" fill="#1B5E20" opacity="0.6" clip-path="url(#pc)"/>
-    <ellipse cx="50" cy="68" rx="7"  ry="4" fill="#2E7D32" opacity="0.5" clip-path="url(#pc)"/>
-    <ellipse cx="55" cy="38" rx="16" ry="4" fill="rgba(255,255,255,0.18)" clip-path="url(#pc)"/>
-    <ellipse cx="38" cy="60" rx="10" ry="3" fill="rgba(255,255,255,0.12)" clip-path="url(#pc)"/>
-    <circle cx="55" cy="55" r="40" fill="url(#pg2)"/>
-    <ellipse cx="55" cy="56" rx="56" ry="12" fill="none" stroke="rgba(0,229,255,0.35)" stroke-width="3"/>
-    <ellipse cx="55" cy="56" rx="50" ry="10" fill="none" stroke="rgba(199,125,255,0.2)" stroke-width="1.5"/>
-  </svg>
-  <h1 class="hero-title">まなびのとびら</h1>
-  <p class="hero-sub">べんきょうを　もっと　たのしく！</p>
+  <div class="hero-banner">
+    <div class="hero-photo" aria-hidden="true">
+      <img src="https://manabitane.jp/portal/assets/dewdrop-earth.webp" width="680" height="398" alt="">
+    </div>
+    <div class="hero-copy">
+      <h1 class="hero-title">まなびのとびら</h1>
+      <p class="hero-sub">べんきょうを　もっと　たのしく！</p>
+    </div>
+  </div>
   <nav class="nav-pills">
     <a class="nav-pill" href="#science">🔬 理科</a>
     <a class="nav-pill" href="#kokugo">📖 国語</a>
@@ -876,6 +889,19 @@ footer span { color: rgba(232,244,255,0.5); }
 
 
 <script>
+/* 公式トップと同じ写真を、読み込み後に一度だけフォーカス。 */
+const heroImage = document.querySelector('.hero-photo img');
+if (heroImage.decode && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  heroImage.decode().then(() => {
+    const photo = heroImage.parentElement;
+    if (photo.getBoundingClientRect().bottom <= 0) return;
+    photo.classList.add('in-focus');
+    photo.addEventListener('animationend', event => {
+      if (event.animationName === 'leaf-settle') photo.classList.remove('in-focus');
+    });
+  }).catch(() => {});
+}
+
 /* 星生成 */
 (function(){
   const sf = document.getElementById('starfield');
