@@ -367,14 +367,69 @@ footer span { color: rgba(232,244,255,0.5); }
   .planet-section { opacity: 1; transform: none; transition: none; }
 }
 </style>
+<style>
+
+/* School catalog v2.5 — existing hero preserved. */
+:root{--paper:#14243d;--ink:#f4f8ff;--muted:#c2d2e5;--line:#50617a;--accent:#a8e8ba;--focus:#fce29a}
+body{font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:#0a1628;line-height:1.65}
+#hero{max-width:1160px;padding-bottom:1rem}.hero-banner{border-radius:22px}.hero-sub{font-family:Yomogi,cursive}
+.portal-wrap{position:relative;max-width:1160px;margin:auto;padding:0 16px 48px}
+.portal-wrap *{box-sizing:border-box}.portal-wrap button,.portal-wrap input{font:inherit}
+.portal-wrap h2{font-size:clamp(1.22rem,2.6vw,1.55rem);line-height:1.4}.portal-wrap h3{font-size:1.15rem}
+.portal-wrap p{color:var(--muted)}.portal-wrap button{cursor:pointer}
+.portal-wrap button,.portal-wrap a{touch-action:manipulation}
+.portal-wrap button:focus-visible,.portal-wrap a:focus-visible,.portal-wrap input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip-link{position:absolute;left:12px;top:-100px;z-index:10;background:#fff;color:#111;padding:12px}.skip-link:focus{top:8px}
+.panel{background:var(--paper);border:1px solid #40546e;border-radius:20px;padding:clamp(14px,3vw,26px);margin:0 0 18px}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hint{font-size:.93rem;color:var(--muted);margin:.3rem 0 .8rem}
+.grade-grid-v2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0}
+.choice,.grade-choice,.mode-button,.minor-button{color:var(--ink);background:#1d3350;border:1px solid #637792;border-radius:12px;min-height:48px;padding:10px 12px;line-height:1.4;font-weight:700;text-align:center}
+.grade-choice{min-height:68px;display:grid;place-items:center;align-content:center;gap:2px}
+.grade-choice b{font-size:1.35rem;line-height:1.15}.grade-choice small{font-size:.82rem}
+.choice[aria-pressed="true"],.grade-choice[aria-pressed="true"],.mode-button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#14271f;box-shadow:inset 0 -3px #71ad87}
+.choice:hover,.grade-choice:hover,.mode-button:hover,.minor-button:hover{border-color:var(--focus)}
+.mode-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.mode-button{min-height:64px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.choice{text-align:left;min-height:58px}.choice small{display:block;font-weight:400;font-size:.8rem;margin-top:3px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}.chip-row .choice{min-height:48px;text-align:center;padding:10px 14px}
+.search-row{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:16px}.search-row label{flex:1;min-width:min(200px,100%);display:grid;gap:6px;font-weight:700}
+.search-row input{width:100%;min-height:48px;background:#0d1c31;color:var(--ink);border:1px solid #71849c;border-radius:10px;padding:10px 12px}
+.search-row input::placeholder{color:#aabed6}.minor-button{background:#10233b}
+.summary-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.result-count{font-weight:700;color:var(--ink)!important}
+.new-panel{background:linear-gradient(125deg,#20233b,#18283e);border-color:#956c9c}
+.new-tag{background:#ffd4e6;color:#55223c;border-radius:7px;padding:3px 9px;font-weight:800;font-size:.8rem;letter-spacing:.06em}
+.card-grid-v2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.app-card{display:flex;flex-direction:column;gap:9px;border:1px solid #5a6d87;background:#14263f;border-radius:16px;padding:13px;min-width:0;overflow-wrap:anywhere}
+.app-card.ready:hover{border-color:var(--app-accent)}.app-card.pending{background:#19273b;border-color:#53647b}
+.app-preview{min-height:68px;border:1px solid #596b84;border-radius:11px;background:linear-gradient(135deg,#263b56,#102339);display:flex;align-items:center;gap:12px;padding:10px;color:var(--ink)}
+.app-preview .icon{font-size:1.9rem;flex:0 0 auto}.app-preview .task{font-size:.92rem;font-weight:700;line-height:1.4}
+.app-card h3{font-size:1.12rem;line-height:1.4;margin:0;color:var(--ink)}.app-card p{font-size:.97rem;margin:0;line-height:1.55}
+.meta-row{display:flex;gap:6px;flex-wrap:wrap}.meta{font-size:.79rem;font-weight:700;border:1px solid #687b91;border-radius:6px;color:#e9f1fb;padding:2px 6px}
+.meta.new{background:#ffd4e6;color:#55223c;border-color:#ffd4e6}.meta.caution{border-color:#ebc477;color:#ffe2a1}
+.launch{margin-top:auto;background:var(--app-accent);color:#132238;font-weight:800;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;text-decoration:none}
+.launch.external{background:#243950;color:var(--ink);border:1px solid #91a5bf}
+.not-ready{margin-top:auto;padding:10px 12px;min-height:48px;background:#243249;border-radius:10px;border:1px dashed #8191a8;color:#f0e0b8;font-size:.88rem;font-weight:700}
+.note{font-size:.82rem!important;color:#d3ddeb!important}
+.subject-section{margin:24px 0 28px;scroll-margin-top:12px}.subject-title{display:flex;gap:10px;align-items:center;border-bottom:2px solid var(--subject-accent);padding:0 0 9px;margin:0 0 12px}
+.subject-title small{color:var(--muted);font-size:.88rem;font-weight:400}.empty-state{padding:18px;border:1px dashed #64758b;border-radius:12px}
+#recent-panel{margin:0 0 18px;padding:14px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid #47627e;background:#10253a;border-radius:16px}
+#recent-panel[hidden], [hidden]{display:none!important}.recent-title{font-weight:800}
+#recent-open{min-height:48px;display:inline-flex;align-items:center;border-radius:10px;padding:8px 14px;background:var(--accent);color:#10271d;font-weight:800}
+.helper-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.helper-links a{color:#d7e6fa;border-bottom:1px solid #a4b7ce;min-height:48px;display:inline-flex;align-items:center;padding:7px}
+.caution-panel{border-color:#876e49}.lesson-explainer{font-size:.95rem}
+@media(max-width:750px){.grade-grid-v2{grid-template-columns:repeat(4,minmax(0,1fr))}.grade-choice:last-child{grid-column:auto}.mode-row{grid-template-columns:repeat(3,minmax(0,1fr))}.mode-button{font-size:.88rem;gap:3px}.hero-copy{max-width:78%}}
+@media(max-width:430px){.portal-wrap{padding-inline:12px}.grade-grid-v2{grid-template-columns:repeat(4,minmax(0,1fr))}.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice{font-size:.92rem;padding:9px}.mode-row{grid-template-columns:1fr}.mode-button{min-height:48px;justify-content:flex-start;padding:10px}.card-grid-v2{grid-template-columns:1fr}.app-preview{min-height:58px}.panel{padding:14px}.search-row .minor-button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){.choice[aria-pressed=true],.grade-choice[aria-pressed=true],.mode-button[aria-pressed=true]{border:3px solid Highlight}.app-card{border:1px solid CanvasText}}
+
+</style>
 </head>
 <body>
-
-<div id="starfield"></div>
-
-<!-- ヒーロー -->
-<section id="hero">
-  <div class="hero-banner">
+<a class="skip-link" href="#portal">アプリをさがすところへ</a>
+<section id="hero"><div class="hero-banner">
     <picture class="hero-photo" aria-hidden="true" data-turn-src="https://manabitane.jp/portal/assets/dewdrop-earth-turn.webp">
       <img src="https://manabitane.jp/portal/assets/dewdrop-earth.webp" width="680" height="398" alt="">
     </picture>
@@ -382,538 +437,27 @@ footer span { color: rgba(232,244,255,0.5); }
       <h1 class="hero-title">まなびのとびら</h1>
       <p class="hero-sub"><span class="ph">べんきょうを</span>　<span class="ph">もっと</span>　<span class="ph">たのしく！</span></p>
     </div>
-  </div>
-  <nav class="nav-pills">
-    <a class="nav-pill" href="#science">🔬 理科</a>
-    <a class="nav-pill" href="#kokugo">📖 国語</a>
-    <a class="nav-pill" href="#math">⭐ 算数</a>
-    <a class="nav-pill" href="#social">🗾 社会</a>
-    <a class="nav-pill" href="#zuko">🎨 図工</a>
-    <a class="nav-pill" href="#taiiku">🏃 体育</a>
-    <a class="nav-pill" href="#sougou">🧭 総合</a>
-    <a class="nav-pill" href="#prog">💻 プログラミング</a>
-    <a class="nav-pill" href="#typing">⌨️ タイピング</a>
-    <a class="nav-pill" href="#body">🫀 人体</a>
-    <a class="nav-pill" href="#news">📰 新聞</a>
-  </nav>
+  </div></section>
+<main id="portal" class="portal-wrap">
+<section id="recent-panel" hidden aria-label="前回の学習"><div><div class="recent-title">まえに開いたアプリ</div><p id="recent-name"></p></div><a id="recent-open" target="_blank" rel="noopener noreferrer">もう一度開く ↗</a></section>
+<section class="panel" aria-labelledby="choose-heading">
+<div class="panel-heading"><h2 id="choose-heading">① なん年生？</h2><button id="reset-grade" class="minor-button" type="button">学年をえらび直す</button></div>
+<p class="hint">自分の学年をえらぶと、おすすめのアプリが見つかるよ。ほかの学年の復習もできるよ。</p>
+<div id="grades" class="grade-grid-v2" role="group" aria-label="学年の選択"></div>
+<h2>② なにをしたい？</h2>
+<div class="mode-row" role="group" aria-label="さがし方"><button class="mode-button" type="button" data-mode="subject">📚 教科からさがす</button><button class="mode-button" type="button" data-mode="purpose">🔎 やりたいことからさがす</button><button class="mode-button" type="button" data-mode="all">🗂️ すべてのアプリ</button></div>
+<div id="subjects" class="choice-grid" role="group" aria-label="教科"></div>
+<div id="purposes" class="choice-grid" role="group" aria-label="学びたいこと" hidden></div>
+<div id="unit-panel" hidden><p class="hint">学びたいテーマをえらぶ（学年・単元は目安です）</p><div id="units" class="chip-row" role="group" aria-label="学習テーマ"></div></div>
+<div class="search-row"><label for="search">名前や学びたいことからさがす<input id="search" type="search" maxlength="80" autocomplete="off" placeholder="たとえば 九九、月、漢字"></label><button id="reset-filters" class="minor-button" type="button">しぼりこみを解除</button></div>
 </section>
-
-<!-- NEW コーナー -->
-<div class="new-banner-wrap" style="display:flex; flex-direction:column; gap:0.8rem;">
-  <div class="new-banner">
-    <a class="new-main" href="https://manabitane.jp/sekaiisan/" target="_blank" rel="noopener">
-      <span class="new-badge">✨ NEW</span>
-      <span class="new-emoji">🌏</span>
-      <div class="new-text">
-        <div class="new-title">世界遺産ちきゅうぎ が新登場！</div>
-        <div class="new-desc"><span class="ph">くるくる回る地球儀で、</span><span class="ph">日本の世界遺産27件を</span><span class="ph">さがそう！</span><span class="ph">自分の県からの</span><span class="ph">きょりもわかるよ。</span></div>
-      </div>
-      <span class="new-arrow">›</span>
-    </a>
-  </div>
-  <div class="new-banner">
-    <a class="new-main" href="https://manabitane.jp/blockseed/" target="_blank" rel="noopener">
-      <span class="new-badge">✨ NEW</span>
-      <span class="new-emoji">🧩</span>
-      <div class="new-text">
-        <div class="new-title">ブロックのたね が新登場！</div>
-        <div class="new-desc"><span class="ph">ブロックをつないで、</span><span class="ph">キャラクターを動かそう！</span><span class="ph">お題をクリアしながら、</span><span class="ph">プログラミングの力が</span><span class="ph">少しずつ育つよ。</span></div>
-      </div>
-      <span class="new-arrow">›</span>
-    </a>
-  </div>
-  <div class="new-banner">
-    <a class="new-main" href="https://manabitane.jp/kansatsu-garden/" target="_blank" rel="noopener">
-      <span class="new-badge">✨ NEW</span>
-      <span class="new-emoji">🌱</span>
-      <div class="new-text">
-        <div class="new-title">かんさつガーデン が新登場！</div>
-        <div class="new-desc"><span class="ph">自分の庭で</span><span class="ph">植物を育てよう！</span><span class="ph">草たけや葉、写真を</span><span class="ph">かんさつノートに記録して、</span><span class="ph">植物の成長を見つけよう。</span></div>
-      </div>
-      <span class="new-arrow">›</span>
-    </a>
-  </div>
-  <div class="new-banner">
-    <a class="new-main" href="https://manabitane.jp/nawatobi-counter/" target="_blank" rel="noopener">
-      <span class="new-badge">✨ NEW</span>
-      <span class="new-emoji">🪢</span>
-      <div class="new-text">
-        <div class="new-title">なわとびカウンター が新登場！</div>
-        <div class="new-desc"><span class="ph">5分間で、</span><span class="ph">前とびの数を数えよう！</span><span class="ph">とぶ人と数える人に分かれて、</span><span class="ph">記録にチャレンジ！</span></div>
-      </div>
-      <span class="new-arrow">›</span>
-    </a>
-  </div>
-  <div class="new-banner">
-    <a class="new-main" href="https://manabitane.jp/kamakura-shugaku/" target="_blank" rel="noopener">
-      <span class="new-badge">✨ NEW</span>
-      <span class="new-emoji">⛩️</span>
-      <div class="new-text">
-        <div class="new-title">鎌倉たびクエスト が新登場！</div>
-        <div class="new-desc"><span class="ph">旅のじゅんびを、</span><span class="ph">冒険に。</span><span class="ph">鎌倉の歴史や自然を学んで、</span><span class="ph">地図を探検しながら</span><span class="ph">班の予定をつくろう！</span></div>
-      </div>
-      <span class="new-arrow">›</span>
-    </a>
-  </div>
-  <div class="new-banner">
-    <a class="new-main" href="https://manabitane.jp/enotane/" target="_blank" rel="noopener">
-      <span class="new-badge">✨ NEW</span>
-      <span class="new-emoji">🎨</span>
-      <div class="new-text">
-        <div class="new-title">えのたね が新登場！</div>
-        <div class="new-desc"><span class="ph">自分の表し方が、</span><span class="ph">一つ、</span><span class="ph">ふえる。</span><span class="ph">つかうもので</span><span class="ph">線も、</span><span class="ph">色も、</span><span class="ph">いろいろためして、</span><span class="ph">自分の世界が</span><span class="ph">広がる。</span></div>
-      </div>
-      <span class="new-arrow">›</span>
-    </a>
-    <details class="more">
-      <summary><span class="t-open">▽ 詳しく</span><span class="t-close">△ 閉じる</span></summary>
-      <p class="more-body">「えのたね」は、えんぴつやクレヨン、えのぐのつかいかたを、アニメでまなべるアプリだよ。<br>ホームで、つかいたいどうぐや、やってみたいことをえらぼう。<b>「みてみよう」</b>で、どうぐのうごきや、いろのかわりかたをみよう。<br>アニメは、とめたり、ゆっくりにしたりできるよ。<br>もういちどみたいところは、くりかえしてみよう。<b>「ためしてみよう」</b>で、よういするものと、きをつけることをたしかめよう。<br>かみとどうぐをよういして、やってみよう。<b>「気づいたかな」</b>で、いろやせんのちがいをみつけよう。<br>どんなことに気づいたかな？<b>「つかってみよう」</b>のヒントをつかって、じぶんのえをかいてみよう。<br>いろやかたちをかえてもいいよ。<br>やってみたら、すきなスタンプをつけよう。<br>あとからかえたり、はずしたりもできるよ。<b>「ラボ」</b>では、いろまぜや、水のりょう、かたちのおきかたをためせるよ。<br>気になることを、いろいろためしてみよう！</p>
-    </details>
-  </div>
-</div>
-
-
-<!-- 🔬 理科 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-science" id="science">
-  <div class="section-header">
-    <div class="section-orb">🔬</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">SCIENCE</div>
-      <div class="section-title">理科</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <a class="card" href="https://manabitane.jp/kansatsu-garden/" target="_blank" rel="noopener">
-      <span class="card-emoji">🌱</span>
-      <div class="card-name">かんさつガーデン</div>
-      <div class="card-desc">植物を育てて、草たけや葉、写真をかんさつノートに記録しよう！植物ずかんや世界の植物地図も。</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <a class="card" href="https://manabitane.jp/detective-science/" target="_blank" rel="noopener">
-      <span class="card-emoji">🕵️</span>
-      <div class="card-name">理科捜査局</div>
-      <div class="card-desc">科学の力で謎を解き明かせ！ドキドキハラハラ謎解きで考察力がぐんぐん育つ！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <a class="card" href="https://manabitane.jp/science-RPG/" target="_blank" rel="noopener">
-      <span class="card-emoji">⚗️</span>
-      <div class="card-name">サイエンス・クエスト</div>
-      <div class="card-desc">サイエンスワールドを冒険しながら、科学の世界を楽しもう！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <a class="card" href="https://manabitane.jp/science_kahoot/" target="_blank" rel="noopener">
-      <span class="card-emoji">🎮</span>
-      <div class="card-name">理科 Kahoot チャレンジ！</div>
-      <div class="card-desc">5・6年生の全単元をKahoot!クイズで復習しよう！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- 📖 国語 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-kokugo" id="kokugo">
-  <div class="section-header">
-    <div class="section-orb">📖</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">JAPANESE</div>
-      <div class="section-title">国語</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <a class="card" href="https://manabitane.jp/yoyaku-navi/" target="_blank" rel="noopener">
-      <span class="card-emoji">📝</span>
-      <div class="card-name">要約ナビ</div>
-      <div class="card-desc">5つのステップで要約マスターになろう！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- ⭐ 算数 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-math" id="math">
-  <div class="section-header">
-    <div class="section-orb">⭐</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">MATH</div>
-      <div class="section-title">算数</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <a class="card" href="https://manabitane.jp/math-planet/" target="_blank" rel="noopener">
-      <span class="card-emoji">🚀</span>
-      <div class="card-name">けいさんのほし</div>
-      <div class="card-desc">宇宙を旅しながら計算が得意になる！九九から分数まで。高学年モードは平方数や円周率九九も完備。</div>
-      <span class="card-notice">🏆 全制覇で「？？？？？？？？」の称号を手に入れられるか！？</span>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- 🗾 社会 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-social" id="social">
-  <div class="section-header">
-    <div class="section-orb">🗾</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">SOCIAL STUDIES</div>
-      <div class="section-title">社会</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <!-- 都道府県パズル（ランキング付き） -->
-    <div class="card-with-ranking">
-      <div class="card-top">
-        <span class="card-emoji">🗺️</span>
-        <div class="card-top-text">
-          <div class="card-top-name">都道府県パズル</div>
-          <div class="card-top-desc">都道府県の位置をパズルで覚えよう！君は県庁所在地も制覇できるか？！</div>
-          <a class="card-top-cta" href="https://manabitane.jp/todofuken/" target="_blank" rel="noopener">▶ 開く</a>
-        </div>
-      </div>
-      <div class="ranking-block">
-        <div class="ranking-label">🏆 中央小ランキング</div>
-        <div class="badge-row">
-          <a class="badge-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfG8HFSlOMNhnkMOT9zB1U_UiL2AoWYPCQS7Ijd-kRtzifPOQ/viewform" target="_blank" rel="noopener">📝 記録を登録</a>
-          <a class="badge-link" href="https://manabitane.jp/todofuken/todofuken_ranking.html" target="_blank" rel="noopener">🥇 ランキングを見る</a>
-        </div>
-      </div>
-    </div>
-
-    <a class="card" href="https://manabitane.jp/chizukigo/" target="_blank" rel="noopener">
-      <span class="card-emoji">🗾</span>
-      <div class="card-name">地図記号クイズ</div>
-      <div class="card-desc">目指せ地図記号博士！苦手な子も得意になれる！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <a class="card" href="https://manabitane.jp/rekishi-quiz/" target="_blank" rel="noopener">
-      <span class="card-emoji">🏯</span>
-      <div class="card-name">れきしクイズ</div>
-      <div class="card-desc">楽しいクイズで歴史上の人物を覚えよう！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <a class="card" href="https://manabitane.jp/shakai-journey/shakai-quest/" target="_blank" rel="noopener">
-      <span class="card-emoji">⛩️</span>
-      <div class="card-name">時空社会御朱印帳</div>
-      <div class="card-desc">日本各地や時空を旅しながら"御朱印"を集めよう！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <div class="card card-wip" aria-disabled="true">
-      <span class="card-emoji">🎴</span>
-      <div class="card-name">彩の国郷土かるた 読み上げ</div>
-      <div class="card-desc">彩の国郷土かるたを読み上げてくれるよ！みんなでかるた大会をしよう。</div>
-      <span class="card-cta">🚧 じゅんび中</span>
-    </div>
-
-    <a class="card" href="https://manabitane.jp/sekaiisan/" target="_blank" rel="noopener">
-      <span class="card-emoji">🌏</span>
-      <div class="card-name">世界遺産ちきゅうぎ</div>
-      <div class="card-desc">くるくる回る地球儀で、日本の世界遺産27件をさがそう！文化遺産と自然遺産のちがいや、自分の県からのきょりもわかるよ。</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- 🎨 図工 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-zuko" id="zuko">
-  <div class="section-header">
-    <div class="section-orb">🎨</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">ART &amp; CRAFTS</div>
-      <div class="section-title">図工</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <div class="card card-expandable">
-      <a class="card-link" href="https://manabitane.jp/enotane/" target="_blank" rel="noopener">
-        <span class="card-emoji">🖍️</span>
-        <div class="card-name">えのたね</div>
-        <div class="card-desc" style="display:block;"><span class="ph">自分の表し方が、</span><span class="ph">一つ、</span><span class="ph">ふえる。</span><span class="ph">つかうもので</span><span class="ph">線も、</span><span class="ph">色も、</span><span class="ph">いろいろためして、</span><span class="ph">自分の世界が</span><span class="ph">広がる。</span></div>
-        <span class="card-cta">▶ 開く</span>
-      </a>
-      <details class="more">
-        <summary><span class="t-open">▽ 詳しく</span><span class="t-close">△ 閉じる</span></summary>
-        <p class="more-body">「えのたね」は、えんぴつやクレヨン、えのぐのつかいかたを、アニメでまなべるアプリだよ。<br>ホームで、つかいたいどうぐや、やってみたいことをえらぼう。<b>「みてみよう」</b>で、どうぐのうごきや、いろのかわりかたをみよう。<br>アニメは、とめたり、ゆっくりにしたりできるよ。<br>もういちどみたいところは、くりかえしてみよう。<b>「ためしてみよう」</b>で、よういするものと、きをつけることをたしかめよう。<br>かみとどうぐをよういして、やってみよう。<b>「気づいたかな」</b>で、いろやせんのちがいをみつけよう。<br>どんなことに気づいたかな？<b>「つかってみよう」</b>のヒントをつかって、じぶんのえをかいてみよう。<br>いろやかたちをかえてもいいよ。<br>やってみたら、すきなスタンプをつけよう。<br>あとからかえたり、はずしたりもできるよ。<b>「ラボ」</b>では、いろまぜや、水のりょう、かたちのおきかたをためせるよ。<br>気になることを、いろいろためしてみよう！</p>
-      </details>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- 🏃 体育 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-taiiku" id="taiiku">
-  <div class="section-header">
-    <div class="section-orb">🏃</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">PHYSICAL EDUCATION</div>
-      <div class="section-title">体育</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <a class="card" href="https://manabitane.jp/nawatobi-counter/" target="_blank" rel="noopener">
-      <span class="card-emoji">🪢</span>
-      <div class="card-name">なわとびカウンター</div>
-      <div class="card-desc">5分間の前とびを数えよう！10回ずつボタンで数えて、記録も残せるよ。</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- 🧭 総合的な学習の時間 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-sougou" id="sougou">
-  <div class="section-header">
-    <div class="section-orb">🧭</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">INTEGRATED STUDIES</div>
-      <div class="section-title">総合的な学習の時間</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <a class="card" href="https://manabitane.jp/kamakura-shugaku/" target="_blank" rel="noopener">
-      <span class="card-emoji">⛩️</span>
-      <div class="card-name">鎌倉たびクエスト</div>
-      <div class="card-desc">旅のじゅんびを、冒険に。鎌倉の歴史や自然を学んで、地図を探検しながら班の予定をつくろう！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- 💻 プログラミング -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-prog" id="prog">
-  <div class="section-header">
-    <div class="section-orb">💻</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">PROGRAMMING</div>
-      <div class="section-title">プログラミング</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <a class="card" href="https://manabitane.jp/blockseed/" target="_blank" rel="noopener">
-      <span class="card-emoji">🧩</span>
-      <div class="card-name">ブロックのたね</div>
-      <div class="card-desc">ブロックをつないでキャラクターを動かそう！お題をクリアしながら、ネットにつながらなくても学べるよ。</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <a class="card" href="https://scratch.mit.edu/" target="_blank" rel="noopener">
-      <span class="card-emoji">🐱</span>
-      <div class="card-name">スクラッチ</div>
-      <div class="card-desc">ブロックをつなげてゲームやアニメを作ろう！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <a class="card" href="https://studio.code.org/s/mc/lessons/1/levels/1?lang=ja-JP" target="_blank" rel="noopener">
-      <span class="card-emoji">⛏️</span>
-      <div class="card-name">マイクラプログラミング</div>
-      <div class="card-desc">マインクラフトの世界でコードを学ぼう！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <a class="card" href="https://algo.jeita.or.jp/" target="_blank" rel="noopener">
-      <span class="card-emoji">🧩</span>
-      <div class="card-name">アルゴロジック</div>
-      <div class="card-desc">論理的思考力を鍛えるパズルゲーム！</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- ⌨️ タイピング -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-type" id="typing">
-  <div class="section-header">
-    <div class="section-orb">⌨️</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">TYPING</div>
-      <div class="section-title">タイピング</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <!-- 忍打道 -->
-    <a class="card" href="https://manabitane.jp/ninda-do/" target="_blank" rel="noopener">
-      <span class="card-emoji">🥷</span>
-      <div class="card-name">忍打道 -NINDA DO-</div>
-      <div class="card-desc">確実に正しい指の型で打てる忍になれる道が、ただ一つ、ここにある。目指せタイピングの『影』…。</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-    <!-- プレイグラム -->
-    <div class="card-with-ranking">
-      <div class="card-top">
-        <span class="card-emoji">🟢</span>
-        <div class="card-top-text">
-          <div class="card-top-name">プレイグラムタイピング</div>
-          <div class="card-top-desc">やさしめ！はじめての人におすすめ。</div>
-          <a class="card-top-cta" href="https://typing.playgram.jp/assessment" target="_blank" rel="noopener">▶ 開く</a>
-        </div>
-      </div>
-      <div class="ranking-block">
-        <div class="ranking-label">🏆 中央小ランキング</div>
-        <div class="badge-row">
-          <a class="badge-link" href="https://x.gd/6XZwz" target="_blank" rel="noopener">📝 登録</a>
-          <a class="badge-link" href="https://x.gd/tWriy" target="_blank" rel="noopener">🥇 総合</a>
-          <a class="badge-link" href="https://x.gd/YgQ37" target="_blank" rel="noopener">3年生</a>
-          <a class="badge-link" href="https://x.gd/lzweW" target="_blank" rel="noopener">5年生</a>
-          <a class="badge-link" href="https://x.gd/czFSI" target="_blank" rel="noopener">6年生</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- マナビジョン -->
-    <div class="card-with-ranking">
-      <div class="card-top">
-        <span class="card-emoji">🔵</span>
-        <div class="card-top-text">
-          <div class="card-top-name">マナビジョンタイピング</div>
-          <div class="card-top-desc">むずかしめ！もっと速く上をめざしたい人へ。</div>
-          <a class="card-top-cta" href="https://manabi.benesse.ne.jp/gakushu/typing/" target="_blank" rel="noopener">▶ 開く</a>
-        </div>
-      </div>
-      <div class="ranking-block">
-        <div class="ranking-label">🏆 中央小ランキング</div>
-        <div class="badge-row">
-          <a class="badge-link" href="https://x.gd/nSAZO" target="_blank" rel="noopener">📝 登録</a>
-          <a class="badge-link" href="https://x.gd/kIHqJ" target="_blank" rel="noopener">🥇 総合</a>
-          <a class="badge-link" href="https://x.gd/I37np" target="_blank" rel="noopener">5年生</a>
-          <a class="badge-link" href="https://x.gd/nC9O1" target="_blank" rel="noopener">6年生</a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- 🫀 人体 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-body" id="body">
-  <div class="section-header">
-    <div class="section-orb">🫀</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">HUMAN BODY</div>
-      <div class="section-title">人体</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <a class="card" href="https://play.google.com/store/apps/details?id=com.digitalgene.anatomypuzzle" target="_blank" rel="noopener">
-      <span class="card-emoji">🫀</span>
-      <div class="card-name">人体模型パズル</div>
-      <div class="card-desc">体の臓器の位置をパズルで楽しく覚えよう！（Google Playアプリ）</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- 📰 新聞 -->
-<div class="orbit-divider"></div>
-<section class="planet-section sec-news" id="news">
-  <div class="section-header">
-    <div class="section-orb">📰</div>
-    <div class="section-title-wrap">
-      <div class="section-eyebrow">NEWS</div>
-      <div class="section-title">新聞を読もう</div>
-    </div>
-  </div>
-  <div class="cards">
-
-    <a class="card" href="https://classroom.google.com/c/NjIyMzMzNTY4Mjk2/m/Nzc2NzEwMjEwMTY2/details" target="_blank" rel="noopener">
-      <span class="card-emoji">📰</span>
-      <div class="card-name">新聞を読もう</div>
-      <div class="card-desc">Google Classroomから読んでみよう！世の中のことを知ろう。</div>
-      <span class="card-cta">▶ 開く</span>
-    </a>
-
-  </div>
-</section>
-
-
-<!-- フッター -->
-<footer>
-  <p>🌟 まなびのとびら</p>
-  <p style="margin-top:0.4rem">「あったらいいのに」を、作ってる。&nbsp;&nbsp;<span>© 2026 まなびたね</span></p>
-</footer>
-
-
-<script>
-/* 星生成 */
-(function(){
-  const sf = document.getElementById('starfield');
-  for(let i=0;i<150;i++){
-    const s = document.createElement('div');
-    s.className = 'star';
-    const sz = Math.random()*2.2+0.4;
-    Object.assign(s.style, {
-      width: sz+'px', height: sz+'px',
-      top: Math.random()*100+'%',
-      left: Math.random()*100+'%',
-      '--d': (Math.random()*4+2).toFixed(1)+'s',
-      '--delay': (Math.random()*6).toFixed(1)+'s',
-      '--o': (Math.random()*0.75+0.15).toFixed(2),
-    });
-    sf.appendChild(s);
-  }
-})();
-
-/* 流れ星 */
-function shootStar(){
-  const el = document.createElement('div');
-  el.className = 'shooting-star';
-  const angle = Math.random()*30+30;
-  Object.assign(el.style, {
-    top: Math.random()*40+'%',
-    left: Math.random()*80+'%',
-    '--angle': angle+'deg',
-  });
-  document.body.appendChild(el);
-  setTimeout(()=>el.remove(), 1400);
-}
-setInterval(shootStar, 4000);
-setTimeout(shootStar, 1200);
-
-/* スクロール出現 */
-const observer = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-document.querySelectorAll('.planet-section').forEach(s=>observer.observe(s));
-</script>
+<section id="new" class="panel new-panel" aria-labelledby="new-heading"><div class="panel-heading"><h2 id="new-heading"><span class="new-tag">NEW</span> 新しく仲間入りしたアプリ</h2><button type="button" class="minor-button" id="show-new">NEWをすべて見る</button></div><p class="hint">今回追加の教材だよ。準備中の教材は、先生が確認したら開けるようになるよ。</p><div id="new-cards" class="card-grid-v2"></div></section>
+<section class="panel" aria-labelledby="result-heading"><div class="summary-row"><h2 id="result-heading" tabindex="-1">③ アプリをえらぼう</h2><p id="result-count" class="result-count" role="status" aria-live="polite"></p><button type="button" id="clear-new" class="minor-button" hidden>すべてに戻す</button></div><p class="hint">学年表示はおすすめの目安。先生と使う教材や外部サイトは表示を確認してね。</p><div id="catalog-list"></div></section>
+<section class="panel caution-panel"><h2>先生と使うとき</h2><p class="lesson-explainer">授業限定の教材は先生の指示にしたがってね。外部サイトの登録・公開や、カメラを使うときも先生に相談しよう。ポータルに名前や成績を入力する必要はありません。</p><div class="helper-links"><button class="minor-button" id="clear-history" type="button">この端末の学年・前回の記録を消す</button></div></section>
+<noscript><section class="panel"><h2>アプリ一覧（JavaScriptが無効）</h2><p>学年のしぼりこみは利用できません。</p><div class="helper-links"><a href="https://manabitane.jp/kansatsu-garden/" target="_blank" rel="noopener noreferrer">かんさつガーデン</a><a href="https://manabitane.jp/detective-science/" target="_blank" rel="noopener noreferrer">理科捜査局</a><a href="https://manabitane.jp/science-RPG/" target="_blank" rel="noopener noreferrer">サイエンス・クエスト</a><a href="https://manabitane.jp/science_kahoot/" target="_blank" rel="noopener noreferrer">理科 Kahoot チャレンジ！</a><a href="https://manabitane.jp/yoyaku-navi/" target="_blank" rel="noopener noreferrer">要約ナビ</a><a href="https://manabitane.jp/math-planet/" target="_blank" rel="noopener noreferrer">けいさんのほし</a><a href="https://manabitane.jp/todofuken/" target="_blank" rel="noopener noreferrer">都道府県パズル</a><a href="https://manabitane.jp/chizukigo/" target="_blank" rel="noopener noreferrer">地図記号クイズ</a><a href="https://manabitane.jp/rekishi-quiz/" target="_blank" rel="noopener noreferrer">れきしクイズ</a><a href="https://manabitane.jp/shakai-journey/shakai-quest/" target="_blank" rel="noopener noreferrer">時空社会御朱印帳</a><a href="https://manabitane.jp/sekaiisan/" target="_blank" rel="noopener noreferrer">世界遺産ちきゅうぎ</a><a href="https://manabitane.jp/enotane/" target="_blank" rel="noopener noreferrer">えのたね</a><a href="https://manabitane.jp/nawatobi-counter/" target="_blank" rel="noopener noreferrer">なわとびカウンター</a><a href="https://manabitane.jp/kamakura-shugaku/" target="_blank" rel="noopener noreferrer">鎌倉たびクエスト</a><a href="https://manabitane.jp/blockseed/" target="_blank" rel="noopener noreferrer">ブロックのたね</a><a href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">スクラッチ</a><a href="https://studio.code.org/s/mc/lessons/1/levels/1?lang=ja-JP" target="_blank" rel="noopener noreferrer">マイクラプログラミング</a><a href="https://algo.jeita.or.jp/" target="_blank" rel="noopener noreferrer">アルゴロジック</a><a href="https://manabitane.jp/ninda-do/" target="_blank" rel="noopener noreferrer">忍打道 -NINDA DO-</a><a href="https://typing.playgram.jp/assessment" target="_blank" rel="noopener noreferrer">プレイグラムタイピング</a><a href="https://manabi.benesse.ne.jp/gakushu/typing/" target="_blank" rel="noopener noreferrer">マナビジョンタイピング</a><a href="https://play.google.com/store/apps/details?id=com.digitalgene.anatomypuzzle" target="_blank" rel="noopener noreferrer">人体模型パズル</a><a href="https://classroom.google.com/c/NjIyMzMzNTY4Mjk2/m/Nzc2NzEwMjEwMTY2/details" target="_blank" rel="noopener noreferrer">新聞を読もう</a></div></section></noscript>
+</main>
+<footer><p>🌟 まなびのとびら</p><p style="margin-top:.4rem">「あったらいいのに」を、作ってる。 <span>© 2026 まなびたね</span></p></footer>
+<script src="catalog.js"></script>
+<script src="portal.js"></script>
 </body>
 </html>
