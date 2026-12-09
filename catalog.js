@@ -1,4 +1,4 @@
-/* まなびのとびら v2: 児童用カタログ。校内承認と本番公開確認は別。 */
+/* まなびのとびら v2: 児童用カタログ。校内承認・URL指定・実際の本番公開確認は別。 */
 window.MANABI_SUBJECTS = [
   [
     "kokugo",
@@ -1027,9 +1027,9 @@ window.MANABI_CATALOG = [
     "icon": "🐟",
     "preview": "いっぴき・いっぽん・いちまい",
     "freeFeatures": "ものに合った数え方を絵とクイズで学ぼう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/kazoekata/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/kazoekata/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "公開先・読み上げ確認",
@@ -1040,7 +1040,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "kotoba-no-tatsujin",
@@ -1064,9 +1064,9 @@ window.MANABI_CATALOG = [
     "icon": "🎴",
     "preview": "ことばと場面をつなぐ",
     "freeFeatures": "絵やクイズで、ことわざや慣用句の意味を学ぼう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/kotoba-no-tatsujin/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/kotoba-no-tatsujin/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "小学生・無料入口を確認",
@@ -1077,7 +1077,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "moji-no-tane",
@@ -1099,9 +1099,9 @@ window.MANABI_CATALOG = [
     "icon": "✏️",
     "preview": "見本 → なぞる → 書く",
     "freeFeatures": "筆順を見ながら、ひらがな・カタカナを書こう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/moji-no-tane/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/moji-no-tane/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "実名プロフィールを使わない",
@@ -1112,7 +1112,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "english-station",
@@ -1136,9 +1136,9 @@ window.MANABI_CATALOG = [
     "icon": "🔤",
     "preview": "聞く → まねる → 話す",
     "freeFeatures": "英語の音や単語、会話の表現を練習しよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/english-station/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/english-station/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "児童入口・音声・ペア交信を確認",
@@ -1149,7 +1149,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "denki-no-hoshi",
@@ -1172,9 +1172,9 @@ window.MANABI_CATALOG = [
     "icon": "💡",
     "preview": "電池 → 導線 → 豆電球",
     "freeFeatures": "回路をつないで電気のしくみを調べよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/denki-no-hoshi/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/denki-no-hoshi/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "小学校コース・安全な実験の扱い確認",
@@ -1185,7 +1185,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "uchu-scale",
@@ -1208,9 +1208,9 @@ window.MANABI_CATALOG = [
     "icon": "🪐",
     "preview": "地球 ↔ 太陽 ↔ 星",
     "freeFeatures": "天体の大きさをくらべて宇宙を感じよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/uchu-scale/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/uchu-scale/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "縮尺・数値・画像を確認",
@@ -1221,7 +1221,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "tsukinokatachi",
@@ -1242,9 +1242,9 @@ window.MANABI_CATALOG = [
     "icon": "🌙",
     "preview": "太陽・地球・月の位置",
     "freeFeatures": "月の位置を変え、見え方の違いを調べよう。",
-    "url": null,
-    "candidateUrl": "https://manabitane.jp/tsukinokatachi/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/tsukinokatachi/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "README記載の公開URL。実機確認",
@@ -1255,7 +1255,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "keisan-flash",
@@ -1280,9 +1280,9 @@ window.MANABI_CATALOG = [
     "icon": "🔢",
     "preview": "8 + 7 = ?",
     "freeFeatures": "短い時間で計算問題をくり返し練習しよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/keisan-flash/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/keisan-flash/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "速度より正確さを選べる設定確認",
@@ -1293,7 +1293,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "katachi-no-hoshi",
@@ -1319,9 +1319,9 @@ window.MANABI_CATALOG = [
     "icon": "🔷",
     "preview": "回す・裏返す・組み立てる",
     "freeFeatures": "形を動かして、図形や空間のしくみを考えよう。",
-    "url": null,
-    "candidateUrl": "https://manabitane.jp/katachi-no-hoshi/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/katachi-no-hoshi/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "小学校ルートを確認",
@@ -1332,7 +1332,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "taiiku-navi",
@@ -1358,9 +1358,9 @@ window.MANABI_CATALOG = [
     "icon": "🏃",
     "preview": "見本 → うごく → ふり返る",
     "freeFeatures": "運動のこつや練習のしかたを見つけよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/taiiku-navi/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/taiiku-navi/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "無料児童用・動画の確認",
@@ -1371,7 +1371,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "dokusho-no-tane",
@@ -1398,9 +1398,9 @@ window.MANABI_CATALOG = [
     "icon": "📚",
     "preview": "読む → 本棚に記録",
     "freeFeatures": "読んだ本を記録し、読書の楽しみを広げよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/dokusho-no-tane/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/dokusho-no-tane/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "学校モード・端末内記録を確認",
@@ -1411,7 +1411,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "kanken",
@@ -1436,9 +1436,9 @@ window.MANABI_CATALOG = [
     "icon": "漢",
     "preview": "読み・書き・復習",
     "freeFeatures": "学年に合う級で漢字や熟語を練習しよう。",
-    "url": null,
-    "candidateUrl": "https://manabitane.jp/kanken/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/kanken/",
+    "candidateUrl": null,
+    "releaseStatus": "configured-lesson",
     "decision": "承認",
     "isNew": true,
     "note": "5〜10級・GAS送信無効の学校利用を確認",
@@ -1449,7 +1449,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "junbi-no-tane",
@@ -1474,9 +1474,9 @@ window.MANABI_CATALOG = [
     "icon": "🎒",
     "preview": "いま → つぎ → できた",
     "freeFeatures": "やることを見て、自分でじゅんびしよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/junbi-no-tane/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/junbi-no-tane/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "保存・共有端末を確認",
@@ -1487,7 +1487,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "tsukumogami-tankentai",
@@ -1507,9 +1507,9 @@ window.MANABI_CATALOG = [
     "icon": "🏠",
     "preview": "道具のひみつを探す",
     "freeFeatures": "昔の道具を探して、くらしの工夫を知ろう。",
-    "url": null,
-    "candidateUrl": "https://manabitane.jp/tsukumogami-tankentai/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/tsukumogami-tankentai/",
+    "candidateUrl": null,
+    "releaseStatus": "configured-lesson",
     "decision": "承認",
     "isNew": true,
     "note": "README記載の公開候補。正式版・演出確認",
@@ -1520,7 +1520,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "graph-no-tane",
@@ -1545,9 +1545,9 @@ window.MANABI_CATALOG = [
     "icon": "📊",
     "preview": "表 → グラフ → 読み取り",
     "freeFeatures": "数を表やグラフにして、分かったことを説明しよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/graph-no-tane/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/graph-no-tane/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "配信ビルド・入力情報を確認",
@@ -1558,7 +1558,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "recorder-quest",
@@ -1582,9 +1582,9 @@ window.MANABI_CATALOG = [
     "icon": "🎵",
     "preview": "運指 → 音 → 演奏",
     "freeFeatures": "指の使い方や曲の練習をしよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/recorder-quest/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/recorder-quest/",
+    "candidateUrl": null,
+    "releaseStatus": "configured-lesson",
     "decision": "承認",
     "isNew": true,
     "note": "運指方式・収録曲・権利確認",
@@ -1595,7 +1595,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "nawatobi-card",
@@ -1621,9 +1621,9 @@ window.MANABI_CATALOG = [
     "icon": "🪢",
     "preview": "とぶ → 記録 → ふり返る",
     "freeFeatures": "なわとびの練習を記録して、成長を見つけよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/nawatobi-card/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/nawatobi-card/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "家庭版と学校利用の区別・実名不要確認",
@@ -1634,7 +1634,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "kotoba-no-tane",
@@ -1660,9 +1660,9 @@ window.MANABI_CATALOG = [
     "icon": "📝",
     "preview": "漢字と熟語のプリント",
     "freeFeatures": "漢字や熟語の練習プリントを使おう。",
-    "url": null,
+    "url": "https://manabitane.jp/kotoba-no-tane/",
     "candidateUrl": null,
-    "releaseStatus": "pending",
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "児童向け入口・公開URL確認",
@@ -1673,7 +1673,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "ijin-episode",
@@ -1696,9 +1696,9 @@ window.MANABI_CATALOG = [
     "icon": "📚",
     "preview": "人物 → エピソード",
     "freeFeatures": "偉人の出来事や工夫を調べよう。",
-    "url": null,
+    "url": "https://manabitane.jp/ijin-episode/",
     "candidateUrl": null,
-    "releaseStatus": "pending",
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "公開URL・内容・出典確認",
@@ -1709,7 +1709,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "kazu-no-scale",
@@ -1733,9 +1733,9 @@ window.MANABI_CATALOG = [
     "icon": "📏",
     "preview": "1 → 1000 → 100万",
     "freeFeatures": "数の大きさを身近なものとくらべよう。",
-    "url": null,
-    "candidateUrl": "https://kou-no1.github.io/kazu-no-scale/",
-    "releaseStatus": "link-check",
+    "url": "https://manabitane.jp/kazu-no-scale/",
+    "candidateUrl": null,
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "縮尺と素材の公開確認",
@@ -1746,7 +1746,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "kazu-no-tane",
@@ -1769,9 +1769,9 @@ window.MANABI_CATALOG = [
     "icon": "🧮",
     "preview": "ものを数える・くらべる",
     "freeFeatures": "数の基本をゆっくり練習しよう。",
-    "url": null,
+    "url": "https://manabitane.jp/kazu-no-tane/",
     "candidateUrl": null,
-    "releaseStatus": "pending",
+    "releaseStatus": "configured",
     "decision": "承認",
     "isNew": true,
     "note": "就学前向け内容を小学校入門・支援で使用",
@@ -1782,7 +1782,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "form-no-tane",
@@ -1808,7 +1808,7 @@ window.MANABI_CATALOG = [
     "icon": "🏃",
     "preview": "動きを見てふり返る",
     "freeFeatures": "自分の動きを先生と見直そう。",
-    "url": null,
+    "url": "https://manabitane.jp/form-no-tane/",
     "candidateUrl": null,
     "releaseStatus": "pending",
     "decision": "承認",
@@ -1821,7 +1821,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "rika-lab",
@@ -1845,7 +1845,7 @@ window.MANABI_CATALOG = [
     "icon": "🧪",
     "preview": "予想 → 実験 → 考察",
     "freeFeatures": "条件を変えて、結果の違いを考えよう。",
-    "url": null,
+    "url": "https://manabitane.jp/rika-lab/",
     "candidateUrl": null,
     "releaseStatus": "pending",
     "decision": "承認",
@@ -1858,7 +1858,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "bosai-mission",
@@ -1883,7 +1883,7 @@ window.MANABI_CATALOG = [
     "icon": "🛟",
     "preview": "場面 → 安全な行動",
     "freeFeatures": "災害の場面で命を守る行動を考えよう。",
-    "url": null,
+    "url": "https://manabitane.jp/bosai-mission/",
     "candidateUrl": null,
     "releaseStatus": "pending",
     "decision": "承認",
@@ -1896,7 +1896,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "karada-daibouken",
@@ -1921,7 +1921,7 @@ window.MANABI_CATALOG = [
     "icon": "🫀",
     "preview": "からだの中を観察",
     "freeFeatures": "体の器官と働きのつながりを学ぼう。",
-    "url": null,
+    "url": "https://manabitane.jp/karada-daibouken/",
     "candidateUrl": null,
     "releaseStatus": "pending",
     "decision": "承認",
@@ -1934,7 +1934,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "genso-no-hoshi",
@@ -1956,7 +1956,7 @@ window.MANABI_CATALOG = [
     "icon": "⚛️",
     "preview": "元素を見つけてくらべる",
     "freeFeatures": "身近な物質を作る元素の特徴を調べよう。",
-    "url": null,
+    "url": "https://manabitane.jp/genso-no-hoshi/",
     "candidateUrl": null,
     "releaseStatus": "pending",
     "decision": "承認",
@@ -1969,7 +1969,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "kyoryu-time-traveller",
@@ -1996,7 +1996,7 @@ window.MANABI_CATALOG = [
     "icon": "🦕",
     "preview": "化石 → 恐竜の時代",
     "freeFeatures": "恐竜や化石の世界を探検しよう。",
-    "url": null,
+    "url": "https://manabitane.jp/kyoryu-time-traveller/",
     "candidateUrl": null,
     "releaseStatus": "pending",
     "decision": "承認",
@@ -2009,7 +2009,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "inochi-no-chizu",
@@ -2033,7 +2033,7 @@ window.MANABI_CATALOG = [
     "icon": "🦉",
     "preview": "地図 → 生き物 → 環境",
     "freeFeatures": "絶滅のおそれがある生き物を調べよう。",
-    "url": null,
+    "url": "https://manabitane.jp/inochi-no-chizu/",
     "candidateUrl": null,
     "releaseStatus": "pending",
     "decision": "承認",
@@ -2046,7 +2046,7 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
     "appId": "mirai-no-tane",
@@ -2072,7 +2072,7 @@ window.MANABI_CATALOG = [
     "icon": "🌟",
     "preview": "好き → 仕事 → 発見",
     "freeFeatures": "いろいろな仕事を知って、将来を考えよう。",
-    "url": null,
+    "url": "https://manabitane.jp/mirai-no-tane/",
     "candidateUrl": null,
     "releaseStatus": "pending",
     "decision": "承認",
@@ -2085,6 +2085,6 @@ window.MANABI_CATALOG = [
     ],
     "seriesId": null,
     "guideUrl": null,
-    "sourceStatus": "approved-workbook; current-http-unverified"
+    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   }
 ];
