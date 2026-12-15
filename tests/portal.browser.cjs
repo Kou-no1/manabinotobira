@@ -44,12 +44,20 @@ async function check(browser, url, width, height) {
     return img.currentSrc.endsWith(name) && img.complete && img.naturalWidth > 0;
   }, heroSource);
   const apps = await page.evaluate(() => window.MANABI_CATALOG);
-  const children = apps.filter(a => ["live", "external", "lesson"].includes(a.releaseStatus));
+  const children = apps.filter(a => ["live", "external", "lesson", "configured", "configured-lesson"].includes(a.releaseStatus));
   assert.deepEqual((await ids()).sort(), children.map(a => a.appId).sort());
-  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 23);
+  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 44);
   assert.doesNotMatch(await page.locator("#catalog-list").innerText(), /準備中|リンク確認中|公開確認中/);
+  assert.deepEqual(await ids("#new"), children.filter(a => a.isNew).slice(0, 6).map(a => a.appId));
+  assert.doesNotMatch(await page.locator("#new").innerText(), /公開確認中/);
+  const sections = await page.locator(".subject-section").evaluateAll(groups =>
+    groups.map(g => [g.offsetTop, g.offsetHeight]));
+  assert.equal(sections.length, 8);
+  for (let i = 1; i < sections.length; i++) {
+    assert.ok(sections[i][0] >= sections[i - 1][0] + sections[i - 1][1]);
+  }
   await inView("#search");
-  await inView("#catalog-list .tile");
+  await inView("#new .tile");
   const layout = await page.evaluate(() => {
     const root = document.documentElement;
     const targets = [...document.querySelectorAll("#catalog-list .tile :is(a,button)")];
@@ -64,7 +72,7 @@ async function check(browser, url, width, height) {
   assert.deepEqual(layout.small, []);
   if (width === 1280) {
     assert.ok(layout.hero <= 160);
-    assert.ok(layout.height <= 4 * height);
+    assert.ok(layout.height <= 4 * height, String(layout.height));
   }
 
   // ページの途中からでも固定タブが目的の選択肢や一覧に重ならない。
@@ -77,8 +85,8 @@ async function check(browser, url, width, height) {
   await page.locator("#purposes button").first().click();
   assert.equal((await ids()).length, children.filter(app => app.purpose.includes("practice")).length);
   await page.locator('#subjects button[data-tab="science"]').click();
-  assert.equal((await ids()).length, 5);
-  assert.match(await page.locator("#result-count").innerText(), /5\s*こ/);
+  assert.equal((await ids()).length, 8);
+  assert.match(await page.locator("#result-count").innerText(), /8\s*こ/);
   await inView("#result-count");
   await inView("#catalog-list .tile");
   const columns = await page.locator("#catalog-list .tile").evaluateAll(tiles =>
@@ -107,8 +115,10 @@ async function check(browser, url, width, height) {
 
   const key = "manabinotobira.catalog.v2";
   await page.evaluate(k => localStorage.setItem(k, JSON.stringify({ grade: 5, recent: "scratch" })), key);
-  await page.goto(url + "?pick=missing,kanken,todofuken,rika-lab,enotane");
-  assert.deepEqual(await ids("#picks"), ["todofuken", "enotane"]);
+  await page.goto(url + "?pick=missing,todofuken,kanken,rika-lab,kazoekata,enotane");
+  assert.deepEqual(await ids("#picks"), ["todofuken", "kanken", "kazoekata", "enotane"]);
+  assert.doesNotMatch(await page.locator("#picks").innerText(), /公開確認中/);
+  assert.match(await page.locator('#picks [data-app-id="kanken"]').innerText(), /先生と/);
   assert.deepEqual(await ids("#recents"), ["scratch"]);
   assert.ok((await page.locator("#picks").boundingBox()).y < (await page.locator("#recents").boundingBox()).y);
   // アプリ自体へ通信せず、タイルの端を押したときの新規タブと遷移先を確認。
@@ -127,6 +137,22 @@ async function check(browser, url, width, height) {
   await page.click("#clear-history");
   assert.equal(await page.evaluate(k => localStorage.getItem(k), key), null);
 
+  if (width === 1280) {
+    await page.evaluate(k => localStorage.setItem(k, JSON.stringify({
+      grade: 0, recents: ["scratch", "kanken", "todofuken"],
+    })), key);
+    await page.goto(url + "?pick=kanken,english-station,enotane,todofuken,kazoekata,scratch");
+    await page.evaluate(() => document.fonts.ready);
+    assert.equal((await ids()).length, 44);
+    assert.equal((await ids("#picks")).length, 6);
+    assert.equal((await ids("#recents")).length, 3);
+    assert.equal((await ids("#new")).length, 6);
+    assert.doesNotMatch(await page.locator("#quick").innerText(), /公開確認中/);
+    const fullHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+    assert.ok(fullHeight <= 4 * height, String(fullHeight));
+    console.log("おすすめ・履歴・NEWあり", fullHeight);
+    await page.evaluate(k => localStorage.removeItem(k), key);
+  }
   await page.goto(url + "?view=teacher");
   assert.deepEqual((await ids()).sort(), apps.map(a => a.appId).sort());
   assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 44);

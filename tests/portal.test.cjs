@@ -12,13 +12,13 @@ const { tabs, validUrl, visibleToChildren, filterApps, parsePicks, readState } =
 const apps = catalog.MANABI_CATALOG;
 const ids = rows => Array.from(rows, app => app.appId);
 
-test("公開確認中は先生だけが開け、準備中・リンク確認中・無効なURLは誰も開けない", () => {
+test("公開確認中は児童も開け、準備中・リンク確認中・無効なURLは誰も開けない", () => {
   for (const [releaseStatus, canOpen, child] of [
     ["live", true, true],
     ["external", true, true],
     ["lesson", true, true],
-    ["configured", true, false],
-    ["configured-lesson", true, false],
+    ["configured", true, true],
+    ["configured-lesson", true, true],
     ["pending", false, false],
     ["link-check", false, false],
   ]) {
@@ -31,9 +31,9 @@ test("公開確認中は先生だけが開け、準備中・リンク確認中�
   }
 });
 
-test("児童用は公開済み23本、先生用は全53本を重複なく返す", () => {
-  const children = apps.filter(app => ["live", "external", "lesson"].includes(app.releaseStatus));
-  assert.equal(children.length, 23);
+test("児童用は開ける44本、先生用は全53本を重複なく返す", () => {
+  const children = apps.filter(app => ["live", "external", "lesson", "configured", "configured-lesson"].includes(app.releaseStatus));
+  assert.equal(children.length, 44);
   assert.equal(apps.length, 53);
   assert.deepEqual(ids(filterApps()).sort(), ids(children).sort());
   assert.deepEqual(ids(filterApps({ teacher: true })).sort(), ids(apps).sort());
@@ -75,7 +75,7 @@ test("名前・プレビュー・説明・単元・教科・目的を検索し�
   for (const { appId, title } of apps) {
     assert.ok(ids(filterApps({ teacher: true, query: title })).includes(appId), title);
   }
-  assert.deepEqual(ids(filterApps({ query: "星間通信局" })), []);
+  assert.deepEqual(ids(filterApps({ query: "星間通信局" })), ["english-station"]);
 });
 
 test("目的のタブでは既存の5つの目的で絞り込める", () => {
@@ -83,13 +83,13 @@ test("目的のタブでは既存の5つの目的で絞り込める", () => {
     const expected = filterApps().filter(app => app.purpose.includes(purpose));
     assert.deepEqual(ids(filterApps({ tab: "purpose", purpose })).sort(), ids(expected).sort(), purpose);
   }
-  assert.deepEqual(ids(filterApps({ tab: "math", purpose: "life" })), ["keisan-no-hoshi"]);
+  assert.deepEqual(ids(filterApps({ tab: "math", purpose: "life" })), ids(filterApps({ tab: "math" })));
 });
 
 test("pick は未知・対象外・重複のIDを除いてから指定順に6本まで", () => {
   const pick = "scratch,unknown,kazoekata,science-RPG,scratch,kanken,rika-lab,,todofuken,news-classroom,enotane,blockseed,ninda-do";
   assert.deepEqual(ids(parsePicks(pick)), [
-    "scratch", "science-RPG", "todofuken", "news-classroom", "enotane", "blockseed",
+    "scratch", "kazoekata", "science-RPG", "kanken", "todofuken", "news-classroom",
   ]);
   assert.deepEqual(ids(parsePicks(null)), []);
 });

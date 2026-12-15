@@ -26,7 +26,7 @@ function createPortalModel({ MANABI_CATALOG: apps, MANABI_SUBJECTS: subjects, MA
   }
 
   function visibleToChildren(app) {
-    return validUrl(app) && !["configured", "configured-lesson"].includes(app.releaseStatus);
+    return validUrl(app);
   }
 
   function filterApps({ grade = 0, tab = "all", purpose = "", query = "", teacher = false } = {}) {
@@ -138,7 +138,7 @@ function startPortal() {
     if (app.isNew) top.append(node("span", "badge new", "NEW"));
     if (["lesson", "configured-lesson"].includes(status)) top.append(node("span", "badge", "先生と"));
     if (status === "external") top.append(node("span", "badge", "外部サイト"));
-    if (["configured", "configured-lesson"].includes(status)) top.append(node("span", "badge", "公開確認中"));
+    if (teacher && ["configured", "configured-lesson"].includes(status)) top.append(node("span", "badge", "公開確認中"));
     if (!canOpen) top.append(node("span", "badge", status === "link-check" ? "リンク確認中" : "準備中"));
 
     content.append(top, node("strong", "tile-title", app.title), node("span", "preview", app.preview));
@@ -189,7 +189,6 @@ function startPortal() {
     for (const [group, apps] of groups) {
       const [, , icon, , color] = subjects.get(group.id);
       const section = node("section", "subject-section");
-      section.style.setProperty("--items", apps.length);
       section.style.setProperty("--accent", color);
       section.append(node("h3", "", icon + " " + group.label), ...apps.map(tile));
       list.append(section);

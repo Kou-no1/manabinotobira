@@ -135,8 +135,7 @@ button[aria-pressed=true] { color: #0c302b; background: var(--mint); border-colo
   align-items: stretch;
 }
 .subject-section {
-  --span: min(var(--columns), var(--items));
-  grid-column: span var(--span); display: grid; grid-template-columns: repeat(var(--span), minmax(0, 1fr));
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: var(--gap); margin-bottom: 10px;
 }
 .subject-section h3 {
@@ -201,6 +200,9 @@ div.tile-content { border-style: dashed; background: #152238; }
 footer { color: var(--muted); padding: 18px 10px 25px; text-align: center; font-size: .82rem; }
 
 @media (min-width: 1100px) {
+  #portal { --gap: 9px; }
+  .subject-section { margin-bottom: 4px; }
+  .tile-content { gap: 4px; padding-block: 9px 11px; }
   .row:has(.tile:nth-child(6)) { --columns: 6; }
 }
 @media (max-width: 1099px) {
