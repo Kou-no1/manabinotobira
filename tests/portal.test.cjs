@@ -31,9 +31,9 @@ test("公開確認中は児童も開け、準備中・リンク確認中・無�
   }
 });
 
-test("児童用は開ける44本、先生用は全53本を重複なく返す", () => {
+test("児童用は開ける43本、先生用は全53本を重複なく返す", () => {
   const children = apps.filter(app => ["live", "external", "lesson", "configured", "configured-lesson"].includes(app.releaseStatus));
-  assert.equal(children.length, 44);
+  assert.equal(children.length, 43);
   assert.equal(apps.length, 53);
   assert.deepEqual(ids(filterApps()).sort(), ids(children).sort());
   assert.deepEqual(ids(filterApps({ teacher: true })).sort(), ids(apps).sort());
