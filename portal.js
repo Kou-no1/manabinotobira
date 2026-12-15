@@ -1,46 +1,291 @@
-(function portal(){
 "use strict";
-const apps=window.MANABI_CATALOG, subjects=window.MANABI_SUBJECTS, purposes=window.MANABI_PURPOSES;
-if(!Array.isArray(apps)||!Array.isArray(subjects))return;
-const $=id=>document.getElementById(id);
-const key="manabinotobira.catalog.v2";
-const load=()=>{try{return JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{return {}}};
-const stored=load();
-let grade=Number.isInteger(stored.grade)&&stored.grade>=1&&stored.grade<=6?stored.grade:0;
-let recent=typeof stored.recent==="string"?stored.recent:"", mode="subject", subject="all", purpose="all", unit="all", query="", onlyNew=false, expandedNew=false;
-const save=()=>{try{localStorage.setItem(key,JSON.stringify({grade,recent}))}catch{}};
-const node=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
-const normalize=s=>String(s||"").normalize("NFKC").toLowerCase().trim();
-function button(label,cls,pressed,click,description){const b=node("button",cls);b.type="button";b.setAttribute("aria-pressed",String(pressed));b.append(node("span","",label));if(description)b.append(node("small","",description));b.addEventListener("click",click);return b}
-const sub=id=>subjects.find(s=>s[0]===id)||subjects[0];
-function gradeLabel(g){return g.length===1?g[0]+"年生":g[g.length-1]-g[0]===g.length-1?g[0]+"〜"+g[g.length-1]+"年生":g.join("・")+"年生"}
-const validUrl=a=>typeof a.url==="string"&&a.url.startsWith("https://")&&["live","external","lesson","configured","configured-lesson"].includes(a.releaseStatus);
-const allowed=a=>!grade||a.grades.includes(grade);
-function match(a,ignoreUnit=false){return allowed(a)&&(mode!=="subject"||subject==="all"||a.subjects.includes(subject))&&(mode!=="purpose"||purpose==="all"||a.purpose.includes(purpose))&&(ignoreUnit||unit==="all"||a.units.includes(unit))&&(!query||normalize([a.title,a.preview,a.freeFeatures,...a.units,...a.subjects.map(x=>sub(x)[1]),...a.purpose.map(x=>purposes.find(p=>p[0]===x)?.[1])].join(" ")).includes(normalize(query)))}
-function setGrade(g){grade=g;unit="all";expandedNew=false;if(subject!=="all"&&!apps.some(a=>allowed(a)&&a.subjects.includes(subject)))subject="all";save();render()}
-function toggleMode(m){mode=m;subject="all";purpose="all";unit="all";expandedNew=false;render()}
-function link(a,label){const anchor=node("a","launch"+(["live","configured"].includes(a.releaseStatus)?"":" external"));anchor.href=a.url;anchor.target="_blank";anchor.rel="noopener noreferrer";anchor.append(node("span","",label),node("span","","↗"));anchor.setAttribute("aria-label",a.title+" "+label+"（新しいタブ）");anchor.addEventListener("click",()=>{recent=a.appId;save();renderRecent()});return anchor}
-function card(a){const el=node("article","app-card "+(validUrl(a)?"ready":"pending"));el.dataset.appId=a.appId;el.style.setProperty("--app-accent",sub(a.subjects[0])[4]);const preview=node("div","app-preview");const icon=node("span","icon",a.icon);icon.setAttribute("aria-hidden","true");preview.append(icon,node("span","task",a.preview));el.append(preview);const meta=node("div","meta-row");if(a.isNew)meta.append(node("span","meta new","NEW"));meta.append(node("span","meta",gradeLabel(a.grades)+"目安"),node("span","meta",sub(a.subjects[0])[1]));if(["lesson","configured-lesson"].includes(a.releaseStatus))meta.append(node("span","meta caution","先生と"));if(["configured","configured-lesson"].includes(a.releaseStatus))meta.append(node("span","meta caution","公開確認中"));if(a.releaseStatus==="external")meta.append(node("span","meta caution","外部サイト"));if(!validUrl(a))meta.append(node("span","meta caution",a.releaseStatus==="link-check"?"リンク確認中":"準備中"));el.append(meta,node("h3","",a.title),node("p","",a.freeFeatures));if(a.note&&["lesson","external","configured-lesson"].includes(a.releaseStatus))el.append(node("p","note",a.note));if(validUrl(a))el.append(link(a,["lesson","configured-lesson"].includes(a.releaseStatus)?"先生と開く":a.releaseStatus==="external"?"外部サイトを開く":a.releaseStatus==="configured"?"アプリを開く":"学習をはじめる"));else el.append(node("div","not-ready",a.releaseStatus==="link-check"?"公開先の確認が終わったら開けます":"準備ができたら開けます"));return el}
-function renderRecent(){const a=apps.find(a=>a.appId===recent&&validUrl(a));$("recent-panel").hidden=!a;if(a){$("recent-name").textContent=a.title;$("recent-open").href=a.url}}
-function renderControls(){const g=$("grades");g.replaceChildren();for(const n of [1,2,3,4,5,6,0]){const b=button(n?n+"年生":"ぜんぶ","grade-choice",grade===n,()=>setGrade(n));g.append(b)}
-document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===mode)));
-$("subjects").hidden=mode!=="subject";$("purposes").hidden=mode!=="purpose";
-const sg=$("subjects");sg.replaceChildren(button("すべての教科","choice",subject==="all",()=>{subject="all";unit="all";render()}));for(const s of subjects){if(apps.some(a=>allowed(a)&&a.subjects.includes(s[0])))sg.append(button(s[2]+" "+s[1],"choice",subject===s[0],()=>{subject=s[0];unit="all";render()},s[3]))}
-const pg=$("purposes");pg.replaceChildren(button("すべての学び方","choice",purpose==="all",()=>{purpose="all";unit="all";render()}));for(const p of purposes)pg.append(button(p[2]+" "+p[1],"choice",purpose===p[0],()=>{purpose=p[0];unit="all";render()},p[3]));
-const topics=[...new Set(apps.filter(a=>match(a,true)).flatMap(a=>a.units))].sort((a,b)=>a.localeCompare(b,"ja"));
-$("unit-panel").hidden=mode!=="subject"||subject==="all"||!topics.length;const ug=$("units");ug.replaceChildren(button("ぜんぶのテーマ","choice",unit==="all",()=>{unit="all";render()}));for(const t of topics)ug.append(button(t,"choice",t===unit,()=>{unit=t;render()}))}
-function renderNew(){const newApps=apps.filter(a=>a.isNew&&match(a));const list=$("new-cards");list.replaceChildren();const show=expandedNew?newApps:newApps.slice(0,3);for(const a of show)list.append(card(a));if(!newApps.length)list.append(node("p","empty-state","この条件のNEWはまだないよ。学年や教科を変えてみよう。"));$("show-new").textContent=expandedNew?"NEWを3件に戻す":"NEWをすべて見る（"+newApps.length+"件）";$("show-new").hidden=newApps.length<=3}
-function renderCatalog(){const results=apps.filter(a=>match(a)&&(!onlyNew||a.isNew));const list=$("catalog-list");list.replaceChildren();$("result-count").textContent=(grade?grade+"年生向け・":"")+results.length+"件（開ける "+results.filter(validUrl).length+"件）";$("clear-new").hidden=!onlyNew;$("jump-results").textContent=results.length+"件のアプリを見にいく ↓";if(!results.length){list.append(node("p","empty-state","見つからなかったよ。学年や教科、検索のことばを変えてみよう。"));return}
-for(const s of subjects){const group=results.filter(a=>(mode==="subject"&&subject!=="all"?a.subjects.includes(subject)&&s[0]===subject:a.subjects[0]===s[0]));if(!group.length)continue;const sec=node("section","subject-section");sec.id=s[0];sec.style.setProperty("--subject-accent",s[4]);const h=node("h3","subject-title",s[2]+" "+s[1]);h.append(node("small","",group.length+"件"));const grid=node("div","card-grid-v2");group.sort((a,b)=>Number(validUrl(b))-Number(validUrl(a))||Number(b.isNew)-Number(a.isNew)).forEach(a=>grid.append(card(a)));sec.append(h,grid);list.append(sec)}}
-function render(){const focused=document.activeElement;const group=focused?.parentElement?.id;const label=focused?.textContent;renderControls();renderNew();renderCatalog();renderRecent();const filtered=!!(grade||subject!=="all"||purpose!=="all"||unit!=="all"||query||mode!=="subject");const news=$("new"),results=$("results-panel");if(filtered&&news.nextElementSibling===results)news.before(results);else if(!filtered&&results.nextElementSibling===news)results.before(news);if(group&&label&&["grades","subjects","purposes","units"].includes(group)){const replacement=[...$(group).querySelectorAll("button")].find(x=>x.textContent===label);replacement?.focus({preventScroll:true})}}
-document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>toggleMode(b.dataset.mode)));
-$("search").addEventListener("input",e=>{query=e.target.value;unit="all";expandedNew=false;render()});
-$("jump-results").addEventListener("click",()=>{$("result-heading").focus({preventScroll:true});$("results-panel").scrollIntoView({block:"start",behavior:"auto"})});
-$("reset-filters").addEventListener("click",()=>{grade=0;subject=purpose=unit="all";query="";onlyNew=false;expandedNew=false;mode="subject";$("search").value="";save();render()});
-$("reset-grade").addEventListener("click",()=>setGrade(0));
-$("show-new").addEventListener("click",()=>{expandedNew=!expandedNew;renderNew()});
-$("clear-new").addEventListener("click",()=>{onlyNew=false;render()});
-$("clear-history").addEventListener("click",()=>{if(window.confirm("この端末に保存した学年と、前回開いたアプリの記録だけを消しますか？ 各アプリの学習記録は消えません。")){try{localStorage.removeItem(key)}catch{} grade=0;recent="";subject=purpose=unit="all";query="";onlyNew=false;$("search").value="";render()}});
-if(location.hash&&subjects.some(s=>"#"+s[0]===location.hash)){grade=0;subject=location.hash.slice(1);mode="subject"}
-render();
-})();
+
+function createPortalModel({ MANABI_CATALOG: apps, MANABI_SUBJECTS: subjects, MANABI_PURPOSES: purposes }) {
+  const tabs = [
+    { id: "kokugo", label: "国語", subjects: ["kokugo", "news"] },
+    { id: "math", label: "算数", subjects: ["math"] },
+    { id: "science", label: "理科・からだ", subjects: ["science", "body"] },
+    { id: "social", label: "社会", subjects: ["social"] },
+    { id: "english", label: "英語・音楽・図工", subjects: ["english", "music", "zuko"] },
+    { id: "taiiku", label: "体育", subjects: ["taiiku"] },
+    { id: "sougou", label: "総合・くらし", subjects: ["sougou", "support"] },
+    { id: "prog", label: "プログラミング・タイピング", subjects: ["prog", "typing"] },
+  ];
+  const byId = new Map(apps.map(app => [app.appId, app]));
+  const bySubject = new Map(tabs.flatMap(tab => tab.subjects.map(id => [id, tab])));
+  const normalize = text => text.normalize("NFKC").toLowerCase().trim();
+  const labels = new Map([...subjects, ...purposes]);
+  const searchText = new Map(apps.map(app => [app, normalize([
+    app.title, app.preview, app.freeFeatures, ...app.units,
+    ...app.subjects.map(id => labels.get(id)), ...app.purpose.map(id => labels.get(id)),
+  ].join(" "))]));
+
+  function validUrl(app) {
+    return typeof app.url === "string" && app.url.startsWith("https://")
+      && ["live", "external", "lesson", "configured", "configured-lesson"].includes(app.releaseStatus);
+  }
+
+  function visibleToChildren(app) {
+    return validUrl(app) && !["configured", "configured-lesson"].includes(app.releaseStatus);
+  }
+
+  function filterApps({ grade = 0, tab = "all", purpose = "", query = "", teacher = false } = {}) {
+    const term = normalize(query);
+    return apps.filter(app =>
+      (teacher || visibleToChildren(app))
+      && (!grade || app.grades.includes(grade))
+      && (tab === "all" || (tab === "purpose"
+        ? !purpose || app.purpose.includes(purpose)
+        : app.subjects.some(id => bySubject.get(id)?.id === tab)))
+      && (!term || searchText.get(app).includes(term))
+    );
+  }
+
+  function parsePicks(value) {
+    const ids = new Set((value || "").split(",").map(id => id.trim()));
+    return Array.from(ids, id => byId.get(id)).filter(app => app && visibleToChildren(app)).slice(0, 6);
+  }
+
+  function readState(stored) {
+    const grade = stored?.grade;
+    const ids = Array.isArray(stored?.recents) ? stored.recents : [stored?.recent];
+    return {
+      grade: Number.isInteger(grade) && grade >= 1 && grade <= 6 ? grade : 0,
+      recents: [...new Set(ids)].filter(id => byId.has(id) && validUrl(byId.get(id))).slice(0, 3),
+    };
+  }
+
+  return { tabs, byId, bySubject, validUrl, visibleToChildren, filterApps, parsePicks, readState };
+}
+
+function startPortal() {
+  const model = createPortalModel(window);
+  const subjects = new Map(window.MANABI_SUBJECTS.map(row => [row[0], row]));
+  const purposes = window.MANABI_PURPOSES;
+  const params = new URLSearchParams(location.search);
+  const teacher = params.get("view") === "teacher";
+  const picks = model.parsePicks(params.get("pick"));
+  const key = "manabinotobira.catalog.v2";
+  const $ = id => document.getElementById(id);
+
+  function load() {
+    try {
+      return model.readState(JSON.parse(localStorage.getItem(key)));
+    } catch {
+      return model.readState(null);
+    }
+  }
+
+  const saved = load();
+  const linkedTab = model.bySubject.get(location.hash.slice(1));
+  const filters = {
+    grade: teacher || linkedTab ? 0 : saved.grade,
+    tab: linkedTab?.id || "all",
+    purpose: "",
+    query: "",
+    teacher,
+  };
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify({ ...saved, recent: saved.recents[0] || "" }));
+    } catch {
+      // 保存が許可されていない端末でも、この画面では選択を保持する。
+    }
+  }
+
+  function node(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function remember(app) {
+    const fromRecent = $("recents").contains(document.activeElement);
+    saved.recents = [app.appId, ...saved.recents.filter(id => id !== app.appId)].slice(0, 3);
+    save();
+    renderRecents();
+    if (fromRecent) $("recents").querySelector("a").focus({ preventScroll: true });
+  }
+
+  function showDetails(app) {
+    $("detail-title").textContent = app.title;
+    $("detail-description").textContent = app.freeFeatures;
+    $("detail-note").textContent = app.note;
+    $("detail-note").hidden = !app.note;
+    $("details").showModal();
+  }
+
+  function tile(app) {
+    const card = node("article", "tile");
+    card.dataset.appId = app.appId;
+    card.style.setProperty("--accent", subjects.get(app.subjects[0])[4]);
+    const canOpen = model.validUrl(app);
+    const content = node(canOpen ? "a" : "div", "tile-content");
+    if (canOpen) {
+      content.href = app.url;
+      content.target = "_blank";
+      content.rel = "noopener noreferrer";
+      content.addEventListener("click", () => remember(app));
+    }
+
+    const top = node("span", "tile-top");
+    const icon = node("span", "tile-icon", app.icon);
+    icon.setAttribute("aria-hidden", "true");
+    top.append(icon);
+    const status = app.releaseStatus;
+    if (app.isNew) top.append(node("span", "badge new", "NEW"));
+    if (["lesson", "configured-lesson"].includes(status)) top.append(node("span", "badge", "先生と"));
+    if (status === "external") top.append(node("span", "badge", "外部サイト"));
+    if (["configured", "configured-lesson"].includes(status)) top.append(node("span", "badge", "公開確認中"));
+    if (!canOpen) top.append(node("span", "badge", status === "link-check" ? "リンク確認中" : "準備中"));
+
+    content.append(top, node("strong", "tile-title", app.title), node("span", "preview", app.preview));
+    if (canOpen) content.append(node("span", "sr-only", "（新しいタブで開く）"));
+    const more = node("button", "more");
+    more.type = "button";
+    more.setAttribute("aria-label", app.title + "のくわしい説明");
+    more.setAttribute("aria-haspopup", "dialog");
+    more.append(node("span", "", "？"));
+    more.addEventListener("click", () => showDetails(app));
+    card.append(content, more);
+    return card;
+  }
+
+  function renderRow(id, apps) {
+    const section = $(id);
+    section.hidden = !apps.length;
+    section.querySelector(".row").replaceChildren(...apps.map(tile));
+  }
+
+  function renderRecents() {
+    const recent = saved.recents.map(id => model.byId.get(id));
+    renderRow("recents", recent.filter(app => teacher || model.visibleToChildren(app)));
+  }
+
+  function renderList(results) {
+    const list = $("catalog-list");
+    list.replaceChildren();
+    if (!results.length) {
+      const otherGrades = filters.grade && model.filterApps({ ...filters, grade: 0 }).length;
+      list.append(node("p", "empty", otherGrades
+        ? "この学年には まだないよ。『ぜんぶ』にすると見られるよ"
+        : "見つからなかったよ。ことばや教科を変えてみよう。"));
+      return;
+    }
+    if (filters.tab !== "all") {
+      list.append(...results.map(tile));
+      return;
+    }
+
+    // 複数教科の教材も、すべての一覧では先頭の教科に一度だけ並べる。
+    const groups = new Map();
+    for (const app of results) {
+      const group = model.bySubject.get(app.subjects[0]);
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group).push(app);
+    }
+    for (const [group, apps] of groups) {
+      const [, , icon, , color] = subjects.get(group.id);
+      const section = node("section", "subject-section");
+      section.style.setProperty("--items", apps.length);
+      section.style.setProperty("--accent", color);
+      section.append(node("h3", "", icon + " " + group.label), ...apps.map(tile));
+      list.append(section);
+    }
+  }
+
+  const tabs = [
+    { id: "all", label: "すべて" },
+    ...model.tabs,
+    { id: "purpose", label: "やりたいことで さがす" },
+  ];
+
+  function render() {
+    $("grade").value = filters.grade;
+    $("quick").hidden = !!filters.query.trim();
+    $("purposes").hidden = filters.tab !== "purpose";
+    for (const button of $("subjects").children) {
+      button.setAttribute("aria-pressed", button.dataset.tab === filters.tab);
+    }
+    for (const button of $("purposes").children) {
+      button.setAttribute("aria-pressed", button.dataset.purpose === filters.purpose);
+    }
+    const results = model.filterApps(filters);
+    const label = purposes.find(([id]) => id === filters.purpose)?.[1]
+      || tabs.find(tab => tab.id === filters.tab).label;
+    $("result-heading").textContent = label;
+    $("result-count").textContent = results.length + "こ";
+    renderRow("new", results.filter(app => app.isNew).slice(0, 6));
+    renderList(results);
+  }
+
+  function updateResults(typing = false) {
+    render();
+    const first = $("catalog-list").querySelector(".tile, .empty").getBoundingClientRect();
+    const start = $(filters.tab === "purpose" ? "purposes" : "results-panel").getBoundingClientRect();
+    const bar = $("subjects").getBoundingClientRect();
+    if (start.top < bar.bottom - 1 || first.bottom > window.innerHeight) {
+      // 入力中は検索欄を、目的の選択中は5つの選択肢を残す。
+      const top = typing && filters.query.trim()
+        ? $("search").getBoundingClientRect().top
+        : start.top - bar.height;
+      window.scrollBy({ top, behavior: "auto" });
+    }
+  }
+
+  for (const { id, label } of tabs) {
+    const button = node("button", "", label);
+    button.type = "button";
+    button.dataset.tab = id;
+    button.addEventListener("click", () => {
+      filters.tab = id;
+      filters.purpose = "";
+      updateResults();
+    });
+    $("subjects").append(button);
+  }
+  for (const [id, label, icon] of purposes) {
+    const button = node("button", "", icon + " " + label);
+    button.type = "button";
+    button.dataset.purpose = id;
+    button.addEventListener("click", () => {
+      filters.purpose = filters.purpose === id ? "" : id;
+      updateResults();
+    });
+    $("purposes").append(button);
+  }
+  $("search").addEventListener("input", event => {
+    filters.query = event.target.value;
+    updateResults(true);
+  });
+  $("grade").addEventListener("change", event => {
+    filters.grade = Number(event.target.value);
+    saved.grade = filters.grade;
+    save();
+    updateResults();
+  });
+  $("clear-history").addEventListener("click", () => {
+    if (!window.confirm("この端末の学年と、さいきん開いたアプリの記録を消しますか？ 各アプリの学習記録は消えません。")) return;
+    try { localStorage.removeItem(key); } catch {}
+    saved.grade = 0;
+    saved.recents = [];
+    Object.assign(filters, { grade: 0, tab: "all", purpose: "", query: "" });
+    $("search").value = "";
+    renderRecents();
+    render();
+  });
+
+  $("teacher-view").hidden = !teacher;
+  renderRow("picks", picks);
+  renderRecents();
+  render();
+  if (linkedTab) $("subjects").querySelector('[aria-pressed="true"]').scrollIntoView({ inline: "center" });
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = createPortalModel;
+} else {
+  startPortal();
+}
