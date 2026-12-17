@@ -1006,6 +1006,40 @@ window.MANABI_CATALOG = [
     "sourceStatus": "legacy-portal; current-http-unverified"
   },
   {
+    "appId": "inochi-no-monosashi",
+    "title": "いのちのものさし",
+    "subjects": [
+      "science"
+    ],
+    "grades": [
+      5
+    ],
+    "units": [
+      "人のたんじょう"
+    ],
+    "purpose": [
+      "discover",
+      "experiment"
+    ],
+    "icon": "👶",
+    "preview": "小さな点 → たんじょう",
+    "freeFeatures": "ダイヤルを動かして、赤ちゃんが生まれるまでの育ち方を調べよう。",
+    "url": "https://manabitane.jp/inochi-no-monosashi/",
+    "candidateUrl": null,
+    "releaseStatus": "live",
+    "decision": "承認",
+    "isNew": true,
+    "note": "",
+    "updatedAt": "2026-12-17",
+    "alignmentStatus": "recommended",
+    "audiences": [
+      "pupil"
+    ],
+    "seriesId": null,
+    "guideUrl": null,
+    "sourceStatus": "owner-request 2026-12-17; public HTTPS page checked 2026-12-17; classroom devices unverified"
+  },
+  {
     "appId": "kazoekata",
     "title": "かぞえかた名人",
     "subjects": [
