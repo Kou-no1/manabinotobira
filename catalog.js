@@ -1006,6 +1006,47 @@ window.MANABI_CATALOG = [
     "sourceStatus": "legacy-portal; current-http-unverified"
   },
   {
+    "appId": "karada-daibouken",
+    "title": "からだ大探検",
+    "subjects": [
+      "body",
+      "science"
+    ],
+    "grades": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "units": [
+      "消化・呼吸・循環",
+      "人の体のつくりと働き",
+      "人体模型",
+      "からだ大冒険"
+    ],
+    "purpose": [
+      "discover",
+      "experiment"
+    ],
+    "icon": "🫀",
+    "preview": "3Dで体の中を探検",
+    "freeFeatures": "体をすかして、心臓や胃の場所を見つけよう。食べ物や血液はどこを通るかな？ 消化管や血管の中に入って、矢印を追ってみよう。",
+    "url": "https://manabitane.jp/karada-daibouken/",
+    "candidateUrl": null,
+    "releaseStatus": "live",
+    "decision": "承認",
+    "isNew": true,
+    "note": "3Dが使えないときは「2Dの旅へ」を選んでね。",
+    "updatedAt": "2026-12-21",
+    "alignmentStatus": "recommended",
+    "audiences": [
+      "pupil"
+    ],
+    "seriesId": null,
+    "guideUrl": "https://manabitane.jp/guide/karada-daibouken/",
+    "sourceStatus": "owner-request 2026-12-21; public HTTPS release verified (165 files, run 50773800096); classroom devices unverified"
+  },
+  {
     "appId": "inochi-no-monosashi",
     "title": "いのちのものさし",
     "subjects": [
@@ -1923,44 +1964,6 @@ window.MANABI_CATALOG = [
     "decision": "承認",
     "isNew": true,
     "note": "試験公開版。専門レビュー・実機・地域リンク確認",
-    "updatedAt": "2026-12-09",
-    "alignmentStatus": "recommended",
-    "audiences": [
-      "pupil"
-    ],
-    "seriesId": null,
-    "guideUrl": null,
-    "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
-  },
-  {
-    "appId": "karada-daibouken",
-    "title": "からだ大探検",
-    "subjects": [
-      "body",
-      "science"
-    ],
-    "grades": [
-      3,
-      4,
-      5,
-      6
-    ],
-    "units": [
-      "消化・呼吸・循環"
-    ],
-    "purpose": [
-      "discover",
-      "experiment"
-    ],
-    "icon": "🫀",
-    "preview": "からだの中を観察",
-    "freeFeatures": "体の器官と働きのつながりを学ぼう。",
-    "url": "https://manabitane.jp/karada-daibouken/",
-    "candidateUrl": null,
-    "releaseStatus": "pending",
-    "decision": "承認",
-    "isNew": true,
-    "note": "正式公開URL・人体図と説明を確認",
     "updatedAt": "2026-12-09",
     "alignmentStatus": "recommended",
     "audiences": [

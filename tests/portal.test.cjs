@@ -31,9 +31,9 @@ test("公開確認中は児童も開け、準備中・リンク確認中・無�
   }
 });
 
-test("児童用は開ける45本、先生用は全54本を重複なく返す", () => {
+test("児童用は開ける46本、先生用は全54本を重複なく返す", () => {
   const children = apps.filter(app => ["live", "external", "lesson", "configured", "configured-lesson"].includes(app.releaseStatus));
-  assert.equal(children.length, 45);
+  assert.equal(children.length, 46);
   assert.equal(apps.length, 54);
   assert.deepEqual(ids(filterApps()).sort(), ids(children).sort());
   assert.deepEqual(ids(filterApps({ teacher: true })).sort(), ids(apps).sort());
@@ -99,4 +99,18 @@ test("旧版の recent を引き継ぎ、有効な履歴だけを新しい順に
   assert.deepEqual(readState({ grade: 5, recent: "scratch" }), { grade: 5, recents: ["scratch"] });
   const recents = ["unknown", "enotane", "enotane", "rika-lab", "scratch", "todofuken", "blockseed"];
   assert.deepEqual(readState({ grade: 7, recents }), { grade: 0, recents: ["enotane", "scratch", "todofuken"] });
+});
+
+test("からだ大探検は児童の理科・からだとNEWから公開版を開ける", () => {
+  const id = "karada-daibouken";
+  const app = apps.find(a => a.appId === id);
+  assert.equal(app.releaseStatus, "live");
+  assert.equal(app.url, "https://manabitane.jp/karada-daibouken/");
+  assert.ok(ids(filterApps().filter(a => a.isNew).slice(0, 6)).includes(id));
+  for (const grade of [3, 4, 5, 6]) {
+    for (const query of ["からだ大探検", "血管", "３Ｄ", "消化管"]) {
+      assert.ok(ids(filterApps({grade, tab: "science", query})).includes(id));
+    }
+  }
+  assert.deepEqual(ids(parsePicks(id)), [id]);
 });

@@ -46,7 +46,7 @@ async function check(browser, url, width, height) {
   const apps = await page.evaluate(() => window.MANABI_CATALOG);
   const children = apps.filter(a => ["live", "external", "lesson", "configured", "configured-lesson"].includes(a.releaseStatus));
   assert.deepEqual((await ids()).sort(), children.map(a => a.appId).sort());
-  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 45);
+  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 46);
   assert.doesNotMatch(await page.locator("#catalog-list").innerText(), /準備中|リンク確認中|公開確認中/);
   assert.deepEqual(await ids("#new"), children.filter(a => a.isNew).slice(0, 6).map(a => a.appId));
   assert.doesNotMatch(await page.locator("#new").innerText(), /公開確認中/);
@@ -85,10 +85,14 @@ async function check(browser, url, width, height) {
   await page.locator("#purposes button").first().click();
   assert.equal((await ids()).length, children.filter(app => app.purpose.includes("practice")).length);
   await page.locator('#subjects button[data-tab="science"]').click();
-  assert.equal((await ids()).length, 9);
-  assert.match(await page.locator("#result-count").innerText(), /9\s*こ/);
+  assert.equal((await ids()).length, 10);
+  assert.match(await page.locator("#result-count").innerText(), /10\s*こ/);
   await inView("#result-count");
   await inView("#catalog-list .tile");
+  for (const parent of ["#catalog-list", "#new"]) {
+    const link = page.locator(parent + ' [data-app-id="karada-daibouken"] a');
+    assert.equal(await link.getAttribute("href"), "https://manabitane.jp/karada-daibouken/");
+  }
   const columns = await page.locator("#catalog-list .tile").evaluateAll(tiles =>
     tiles.filter(t => t.getBoundingClientRect().top === tiles[0].getBoundingClientRect().top).length);
   if (width === 1280) assert.equal(columns, 5);
@@ -143,7 +147,7 @@ async function check(browser, url, width, height) {
     })), key);
     await page.goto(url + "?pick=kanken,english-station,enotane,todofuken,kazoekata,scratch");
     await page.evaluate(() => document.fonts.ready);
-    assert.equal((await ids()).length, 45);
+    assert.equal((await ids()).length, 46);
     assert.equal((await ids("#picks")).length, 6);
     assert.equal((await ids("#recents")).length, 3);
     assert.equal((await ids("#new")).length, 6);
@@ -155,10 +159,10 @@ async function check(browser, url, width, height) {
   }
   await page.goto(url + "?view=teacher");
   assert.deepEqual((await ids()).sort(), apps.map(a => a.appId).sort());
-  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 45);
+  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 46);
   assert.equal((await ids("#new")).length, 6);
   const teacher = await page.locator("#catalog-list").innerText();
-  assert.equal(teacher.match(/準備中/g)?.length, 9);
+  assert.equal(teacher.match(/準備中/g)?.length, 8);
   assert.equal(teacher.match(/公開確認中/g)?.length, 21);
   if (width === 1280) {
     for (const app of apps) {

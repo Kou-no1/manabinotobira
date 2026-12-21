@@ -1,5 +1,9 @@
 # まなびのとびら v2 — 校内公開前確認
 
+## 2026-12-21 「からだ大探検」公開
+
+公開版の[配信検査](https://github.com/Kou-no1/karada-daibouken/actions/runs/50773800096)で165ファイルの一致を確認。既存の小3〜6の対象設定を維持し、児童用の理科・からだ、NEW、検索、JavaScript無効時の一覧で開けるようにした。児童向け46本、先生用54本、理科・からだ10本。学校実機は未確認。
+
 ## 2026-12-17 「いのちのものさし」追加
 
 オーナーの依頼で理科（小5「人のたんじょう」）に追加。公開ページの表示を確認し、`live` で登録。児童向け45本・先生用54本、「理科・からだ」は9こ。Node.js 8件とChromiumの4画面幅の検査に合格（1280×800の全高は2,671px、全3列表示時3,017px）。学校実機は未確認。以下のv2.6の件数は追加前の記録。
@@ -78,7 +82,7 @@
 |フォームのたね|https://manabitane.jp/form-no-tane/|準備中・無効|授業限定。カメラ・映り込み・保存・同意・校内ルール|
 |ふしぎの実験室|https://manabitane.jp/rika-lab/|準備中・無効|公開設定・実験安全・未実装項目確認|
 |防災ミッション|https://manabitane.jp/bosai-mission/|準備中・無効|試験公開版。専門レビュー・実機・地域リンク確認|
-|からだ大探検|https://manabitane.jp/karada-daibouken/|準備中・無効|正式公開URL・人体図と説明を確認|
+|からだ大探検|https://manabitane.jp/karada-daibouken/|アプリを開く|2026-12-21 公開確認|
 |元素のほし|https://manabitane.jp/genso-no-hoshi/|準備中・無効|正式公開URL・小学生向け発展・安全説明確認|
 |恐竜タイムトラベラー|https://manabitane.jp/kyoryu-time-traveller/|準備中・無効|正式公開URL・教材・画像を確認|
 |いのちの地図|https://manabitane.jp/inochi-no-chizu/|準備中・無効|正式公開URL・画像・保全情報を確認|
