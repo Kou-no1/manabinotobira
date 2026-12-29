@@ -31,10 +31,10 @@ test("公開確認中は児童も開け、準備中・リンク確認中・無�
   }
 });
 
-test("児童用は開ける46本、先生用は全54本を重複なく返す", () => {
+test("児童用は開ける47本、先生用は全55本を重複なく返す", () => {
   const children = apps.filter(app => ["live", "external", "lesson", "configured", "configured-lesson"].includes(app.releaseStatus));
-  assert.equal(children.length, 46);
-  assert.equal(apps.length, 54);
+  assert.equal(children.length, 47);
+  assert.equal(apps.length, 55);
   assert.deepEqual(ids(filterApps()).sort(), ids(children).sort());
   assert.deepEqual(ids(filterApps({ teacher: true })).sort(), ids(apps).sort());
   assert.equal(new Set(ids(apps)).size, apps.length);
@@ -113,4 +113,15 @@ test("からだ大探検は児童の理科・からだとNEWから公開版を�
     }
   }
   assert.deepEqual(ids(parsePicks(id)), [id]);
+});
+
+test("ぴったり！わりあいラボは4〜6年の算数に表示する", () => {
+  const id = "wariai-lab";
+  const app = apps.find(a => a.appId === id);
+  assert.equal(app.title, "ぴったり！わりあいラボ");
+  assert.equal(app.url, "https://manabitane.jp/wariai-lab/");
+  assert.equal(app.freeFeatures, "そそいで、のばして、わりあいを たしかめよう");
+  for (const grade of [1, 2, 3, 4, 5, 6]) {
+    assert.equal(ids(filterApps({ grade, tab: "math" })).includes(id), grade >= 4);
+  }
 });

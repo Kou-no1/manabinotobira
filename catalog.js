@@ -1860,6 +1860,44 @@ window.MANABI_CATALOG = [
     "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
+    "appId": "wariai-lab",
+    "title": "ぴったり！わりあいラボ",
+    "subjects": [
+      "math"
+    ],
+    "grades": [
+      4,
+      5,
+      6
+    ],
+    "units": [
+      "割合",
+      "百分率",
+      "比"
+    ],
+    "purpose": [
+      "practice",
+      "experiment"
+    ],
+    "icon": "🥤",
+    "preview": "そそぐ・のばす",
+    "freeFeatures": "そそいで、のばして、わりあいを たしかめよう",
+    "url": "https://manabitane.jp/wariai-lab/",
+    "candidateUrl": null,
+    "releaseStatus": "live",
+    "decision": "承認",
+    "isNew": false,
+    "note": "",
+    "updatedAt": "2026-12-29",
+    "alignmentStatus": "recommended",
+    "audiences": [
+      "pupil"
+    ],
+    "seriesId": null,
+    "guideUrl": null,
+    "sourceStatus": "owner-request 2026-12-29; public HTTPS release verified (run 51964188873)"
+  },
+  {
     "appId": "form-no-tane",
     "title": "フォームのたね",
     "subjects": [
