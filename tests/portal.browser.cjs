@@ -46,7 +46,7 @@ async function check(browser, url, width, height) {
   const apps = await page.evaluate(() => window.MANABI_CATALOG);
   const children = apps.filter(a => ["live", "external", "lesson", "configured", "configured-lesson"].includes(a.releaseStatus));
   assert.deepEqual((await ids()).sort(), children.map(a => a.appId).sort());
-  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 47);
+  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 48);
   assert.doesNotMatch(await page.locator("#catalog-list").innerText(), /準備中|リンク確認中|公開確認中/);
   assert.deepEqual(await ids("#new"), children.filter(a => a.isNew).slice(0, 6).map(a => a.appId));
   assert.doesNotMatch(await page.locator("#new").innerText(), /公開確認中/);
@@ -147,7 +147,7 @@ async function check(browser, url, width, height) {
     })), key);
     await page.goto(url + "?pick=kanken,english-station,enotane,todofuken,kazoekata,scratch");
     await page.evaluate(() => document.fonts.ready);
-    assert.equal((await ids()).length, 47);
+    assert.equal((await ids()).length, 48);
     assert.equal((await ids("#picks")).length, 6);
     assert.equal((await ids("#recents")).length, 3);
     assert.equal((await ids("#new")).length, 6);
@@ -159,7 +159,7 @@ async function check(browser, url, width, height) {
   }
   await page.goto(url + "?view=teacher");
   assert.deepEqual((await ids()).sort(), apps.map(a => a.appId).sort());
-  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 47);
+  assert.equal(await page.locator("#catalog-list a[target='_blank']").count(), 48);
   assert.equal((await ids("#new")).length, 6);
   const teacher = await page.locator("#catalog-list").innerText();
   assert.equal(teacher.match(/準備中/g)?.length, 7);
