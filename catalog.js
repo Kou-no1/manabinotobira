@@ -133,6 +133,44 @@ window.MANABI_PURPOSES = [
 ];
 window.MANABI_CATALOG = [
   {
+    "appId": "wariai-lab",
+    "title": "ぴったり！わりあいラボ",
+    "subjects": [
+      "math"
+    ],
+    "grades": [
+      4,
+      5,
+      6
+    ],
+    "units": [
+      "割合",
+      "百分率",
+      "比"
+    ],
+    "purpose": [
+      "practice",
+      "experiment"
+    ],
+    "icon": "🥤",
+    "preview": "そそぐ・のばす",
+    "freeFeatures": "そそいで、のばして、わりあいを たしかめよう",
+    "url": "https://manabitane.jp/wariai-lab/",
+    "candidateUrl": null,
+    "releaseStatus": "live",
+    "decision": "承認",
+    "isNew": true,
+    "note": "",
+    "updatedAt": "2026-12-29",
+    "alignmentStatus": "recommended",
+    "audiences": [
+      "pupil"
+    ],
+    "seriesId": null,
+    "guideUrl": null,
+    "sourceStatus": "owner-request 2026-12-29; public HTTPS release verified (run 51964188873)"
+  },
+  {
     "appId": "kansatsu-garden",
     "title": "かんさつガーデン",
     "subjects": [
@@ -1860,44 +1898,6 @@ window.MANABI_CATALOG = [
     "sourceStatus": "approved-workbook; URL pattern confirmed by owner 2026-12-09; HTTP and classroom suitability unverified"
   },
   {
-    "appId": "wariai-lab",
-    "title": "ぴったり！わりあいラボ",
-    "subjects": [
-      "math"
-    ],
-    "grades": [
-      4,
-      5,
-      6
-    ],
-    "units": [
-      "割合",
-      "百分率",
-      "比"
-    ],
-    "purpose": [
-      "practice",
-      "experiment"
-    ],
-    "icon": "🥤",
-    "preview": "そそぐ・のばす",
-    "freeFeatures": "そそいで、のばして、わりあいを たしかめよう",
-    "url": "https://manabitane.jp/wariai-lab/",
-    "candidateUrl": null,
-    "releaseStatus": "live",
-    "decision": "承認",
-    "isNew": false,
-    "note": "",
-    "updatedAt": "2026-12-29",
-    "alignmentStatus": "recommended",
-    "audiences": [
-      "pupil"
-    ],
-    "seriesId": null,
-    "guideUrl": null,
-    "sourceStatus": "owner-request 2026-12-29; public HTTPS release verified (run 51964188873)"
-  },
-  {
     "appId": "form-no-tane",
     "title": "フォームのたね",
     "subjects": [
@@ -1957,14 +1957,14 @@ window.MANABI_CATALOG = [
     ],
     "icon": "🧪",
     "preview": "予想 → 実験 → 考察",
-    "freeFeatures": "条件を変えて、結果の違いを考えよう。",
+    "freeFeatures": "条件を変えて、結果の違いを考えよう。学年の表示を見て選ぼう。",
     "url": "https://manabitane.jp/rika-lab/",
     "candidateUrl": null,
-    "releaseStatus": "pending",
+    "releaseStatus": "live",
     "decision": "承認",
     "isNew": true,
-    "note": "公開設定・実験安全・未実装項目確認",
-    "updatedAt": "2026-12-09",
+    "note": "v0.43.0公開済み（30実験）。中学以上向けの実験を含むため、学年の表示を見て選ぶ",
+    "updatedAt": "2026-12-29",
     "alignmentStatus": "recommended",
     "audiences": [
       "pupil"
